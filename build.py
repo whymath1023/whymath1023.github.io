@@ -1,0 +1,103 @@
+"""units/*.py -> docs/ (GitHub Pages). 정답 검산이 하나라도 실패하면 아무것도 쓰지 않는다."""
+import re,sys,html,importlib,pathlib,datetime
+ROOT=pathlib.Path(__file__).parent;OUT=ROOT/'docs'
+BASE='https://whymath1023.github.io/Mathwhy-public/'
+PLAN={1:['소인수분해','정수와 유리수','문자와 식','일차방정식','좌표평면과 그래프'],2:['유리수와 순환소수','식의 계산','일차부등식','연립방정식','일차함수'],3:['제곱근과 실수','다항식의 곱셈과 인수분해','이차방정식','이차함수']}
+SV='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.3 12.5 2.6 11 5.6 19.2 10 .7"/></svg>'
+def math(s):
+    """$...$ 안의 문법: r{x} 루트, f{a}{b} 분수, d{3} 순환소수 점, ^2 또는 ^{12} 지수"""
+    out=[];i=0;prev='o'
+    def grp(i):
+        assert s[i]=='{',s;d=1;j=i+1
+        while d: d+={'{':1,'}':-1}.get(s[j],0);j+=1
+        return s[i+1:j-1],j
+    while i<len(s):
+        c=s[i]
+        if s.startswith(('r{','f{','d{'),i):
+            a,i=grp(i+1)
+            if c=='r': out.append(f'<span class="rt" role="img" aria-label="루트 {html.escape(re.sub(r"[{}]"," ",a))}">{SV}<span class="rb">{math(a)}</span></span>')
+            elif c=='d': out.append(f'<span class="dt">{a}</span>')
+            else: b,i=grp(i);out.append(f'<span class="fr"><span>{math(a)}</span><span>{math(b)}</span></span>')
+            prev='v';continue
+        if c=='^':
+            if s[i+1]=='{': a,i=grp(i+1)
+            else: a=s[i+1];i+=2
+            out.append(f'<sup>{math(a)}</sup>');prev='v';continue
+        if c in '+−×÷=<>≤≥':
+            e=html.escape(c)
+            out.append(e+'&#8288;' if c=='−' and prev=='o' else f'<span class="o">{e}</span>');prev='o'
+        elif c=='±': out.append('±&#8288;');prev='o'
+        elif c in '(,': out.append(c+(' ' if c==',' else ''));prev='o'
+        elif c==' ': pass
+        elif c.isascii() and c.isalpha() or c=='π': out.append(f'<i>{c}</i>');prev='v'
+        else: out.append(html.escape(c));prev='v'
+        i+=1
+    return ''.join(out)
+def M(t):
+    assert t.count('$')%2==0,t
+    return re.sub(r'\$(.+?)\$',lambda m:f'<span class="mx">{math(m[1])}</span>',t)
+plain=lambda t:re.sub(r'<[^>]+>','',t).replace('$','')
+def page(path,title,desc,body,depth):
+    up='../'*depth
+    return f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
+<link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css"></head><body>
+<nav><a href="{up or './'}"><b>왜 틀렸을까 수학</b></a><a href="{up}about/">소개</a></nav>
+{body}
+<footer>AI를 활용해 만든 학습 자료예요. 정답은 프로그램으로 검산해요. <a href="{up}about/">잘못된 곳 알리기</a></footer></body></html>
+'''
+def unit(u):
+    qs=''
+    for n,(t,q,ch,s,k) in enumerate(u.Q,1):
+        cs=''.join(f'<button type="button" id="q{n}c{j}" data-ok="{int(w is None)}">{M(c)}</button>' for j,(c,w) in enumerate(ch))
+        ws=''.join(f'<p class="w" data-c="{j}" hidden><b>왜 틀렸을까?</b> {M(w)}</p>' for j,(c,w) in enumerate(ch) if w)
+        qs+=f'''<section class="q" id="q{n}"><b class="n">{n}</b><div><h3>{t}</h3><p class="m">{M(q)}</p><div class="ch">{cs}</div><div class="fb" aria-live="polite"><p class="r" hidden></p>{ws}<details><summary>풀이 보기</summary><p>{M(s)}</p><p><b>기억할 것</b> {M(k)}</p></details></div></div></section>
+'''
+    body=f'''<header class="top"><p>중{u.G} 수학</p><h1>{u.NAME}</h1><p>{u.DESC}. 답을 고르면 바로 채점하고, 틀린 답마다 이유를 알려줘요.</p></header>
+<main><h2>이 단원에서 자주 하는 실수</h2><ul class="mis">{''.join(f'<li>{M(x)}</li>' for x in u.MISTAKES)}</ul>
+<h2>문제 {len(u.Q)}개</h2>{qs}
+<section class="res"><h2>내 결과</h2><p class="sc"><span id="sc">0</span> / {len(u.Q)}</p><div id="weak" aria-live="polite">문제를 풀면 다시 볼 유형이 여기에 모여요.</div><button type="button" id="again">처음부터 다시 풀기</button> <a class="btn" href="../">다른 단원 보기</a></section></main><script src="../quiz.js"></script>'''
+    return page(f'{u.SLUG}/',f'중{u.G} {u.NAME} 문제와 틀리는 이유 | 왜 틀렸을까 수학',f'중{u.G} 수학 {u.NAME} 문제 {len(u.Q)}개를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. {u.DESC}.',body,1)
+CSS='''@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap");
+:root{color-scheme:light dark;--bg:#fff;--ink:#1a2140;--link:#1f3f8f;--red:#c01c30;--line:#c5cbdf;--tint:#fdeaec}
+@media(prefers-color-scheme:dark){:root{--bg:#12172a;--ink:#eef0fa;--link:#a9bdfa;--red:#ff8590;--line:#46507a;--tint:#3a1c2a}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",sans-serif;word-break:keep-all}
+nav,main,footer,.top>*{max-width:860px;margin-inline:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:6px 18px}nav a{color:inherit;text-decoration:none;padding:10px 0}
+a{color:var(--link)}main{padding:12px 18px 40px}h1,h2{font-weight:900;line-height:1.2}h2{font-size:28px;margin:40px 0 14px}h3{font-size:15px;font-weight:400;margin:0}
+.top{background:#1f3f8f;color:#fff;padding:44px 18px 48px}.top h1{font-size:clamp(36px,8vw,52px);margin-block:4px 12px}.top p{margin-block:0}
+.mis li{margin-bottom:8px}.q{border-top:2px solid var(--ink);padding:22px 0 30px;display:grid;grid-template-columns:52px minmax(0,1fr)}.n{font-size:34px;font-weight:900;line-height:1.1;color:var(--link)}.m{font-size:19px;margin:4px 0 0}
+.ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button,.btn{font:inherit;min-height:48px;padding:9px 18px;border-radius:6px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer;text-align:left}button:disabled{cursor:default;opacity:1;color:inherit}.ok{border:3px solid var(--link)!important;font-weight:700}.no{border:3px solid var(--red)!important}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fb p{margin:12px 0 0}.r{font-weight:900;font-size:20px}.w{background:var(--tint);padding:13px 15px}.w b{color:var(--red)}details{margin-top:12px}summary{cursor:pointer;padding:8px 0;color:var(--link)}
+.res{background:#1f3f8f;color:#fff;padding:26px 24px 30px;margin-top:20px}.res h2{margin:0}.sc{font-size:56px;font-weight:900;margin:0;line-height:1.3}.res button,.btn{display:inline-block;background:#fff;color:#1f3f8f;border:0;font-weight:700;text-decoration:none;margin-top:16px}.res a.l{color:#fff}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}.gr ul{list-style:none;padding:0;margin:0}.gr li{border-top:1px solid var(--line)}.gr li>*{display:block;padding:12px 0}.gr li a{font-weight:700}.gr span{opacity:.75}
+footer{padding:24px 18px 40px;font-size:14px}
+.mx{font-family:"Times New Roman",Georgia,serif;font-size:1.12em}.o{margin:0 .22em}.mx sup{font-size:.68em;line-height:0;margin-left:.05em}.rt{display:inline-block;position:relative;padding-left:.62em;white-space:nowrap;margin:0 .1em;line-height:1.2}.rt>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}.rt path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.rb{display:inline-block;border-top:1.5px solid;padding:.08em .12em 0 .08em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span+span{border-top:1.5px solid;padding-top:.08em}.dt{position:relative;display:inline-block}.dt:before{content:"";position:absolute;left:50%;top:.12em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:currentColor}.box{display:block;border:1px solid var(--line);padding:12px;margin-top:10px;line-height:2.4}
+'''
+JS='''{const qs=[...document.querySelectorAll('.q')],A=new Map,$=i=>document.getElementById(i);
+const sum=()=>{const bad=qs.filter(q=>A.get(q)===false);$('sc').textContent=[...A.values()].filter(Boolean).length;const w=$('weak');w.textContent='';
+if(!A.size)w.textContent='문제를 풀면 다시 볼 유형이 여기에 모여요.';else if(!bad.length)w.textContent=A.size===qs.length?'모두 맞았어요!':'아직 틀린 문제가 없어요.';
+else{w.append('다시 볼 유형');const u=document.createElement('ul');for(const q of bad){const l=document.createElement('li'),a=document.createElement('a');a.className='l';a.href='#'+q.id;a.textContent=q.querySelector('h3').textContent;l.append(a);u.append(l)}w.append(u)}};
+for(const q of qs)q.querySelector('.ch').onclick=e=>{const b=e.target.closest('button');if(!b||A.has(q))return;const ok=b.dataset.ok==='1',bs=[...q.querySelectorAll('.ch button')];A.set(q,ok);
+for(const x of bs){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')}if(!ok){b.classList.add('no');q.querySelector(`[data-c="${bs.indexOf(b)}"]`).hidden=false}
+const r=q.querySelector('.r');r.hidden=false;r.textContent=ok?'맞았어요':'틀렸어요';q.querySelector('details').open=true;sum()};
+$('again').onclick=()=>{A.clear();for(const q of qs){for(const b of q.querySelectorAll('.ch button')){b.disabled=false;b.className=''}for(const p of q.querySelectorAll('.r,.w'))p.hidden=true;q.querySelector('details').open=false}sum();qs[0].scrollIntoView()}}
+'''
+def main():
+    us=[importlib.import_module('units.'+p.stem) for p in sorted((ROOT/'units').glob('m*.py'))]
+    for u in us:
+        assert u.NAME in PLAN[u.G],u.NAME
+        for q in u.Q:
+            assert sum(w is None for _,w in q[2])==1,('정답은 하나여야 함',u.SLUG,q[0]);assert len({c for c,_ in q[2]})==len(q[2])
+        u.check()
+    F={u.SLUG+'/index.html':unit(u) for u in us}
+    done={u.NAME:u for u in us}
+    gr=''.join(f'<section><h2>중{g}</h2><ul>'+''.join(f'<li><a href="{done[n].SLUG}/">{n} ({len(done[n].Q)}문제)</a></li>' if n in done else f'<li><span>{n} · 준비 중</span></li>' for n in ns)+'</ul></section>' for g,ns in PLAN.items())
+    F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중학 수학 문제','중학교 1, 2, 3학년 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',f'<header class="top"><h1>왜 틀렸을까?</h1><p>틀린 답을 고르면 왜 틀렸는지 알려주는 중학 수학 문제예요. 무료이고, 가입하지 않아도 돼요.</p></header><main><div class="gr">{gr}</div></main>',0)
+    F['about/index.html']=page('about/','소개 | 왜 틀렸을까 수학','왜 틀렸을까 수학 사이트 소개와 오류 신고, 개인정보 안내','''<main><h1>소개</h1><p>해설을 읽어도 같은 문제를 또 틀릴 때가 있어요. 그래서 답마다 ‘왜 틀렸을까?’를 따로 적었어요.</p><h2>어떻게 만드나요</h2><p>AI를 활용해 문제와 해설을 만들고, 정답은 프로그램으로 검산해요. 그래도 설명이 틀리거나 어색할 수 있어요.</p><h2>잘못된 곳을 발견했다면</h2><p><a href="https://github.com/whymath1023/Mathwhy-public/issues">GitHub 이슈</a>에 단원과 문제 번호를 남겨주세요. 글은 누구나 볼 수 있으니 이름이나 연락처는 적지 마세요.</p><h2>개인정보</h2><p>이름, 연락처, 문제를 푼 기록을 모으지 않아요. 점수는 화면에만 보이고 페이지를 닫으면 사라져요. 글꼴은 Google Fonts에서 불러와요.</p></main>''',1)
+    F.update({'style.css':CSS,'quiz.js':JS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1f3f8f"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
+     'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/']+[u.SLUG+'/' for u in us])+'</urlset>\n'})
+    for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
+    print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us))
+if __name__=='__main__': main()
