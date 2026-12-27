@@ -43,6 +43,7 @@ def page(path,title,desc,body,depth):
 <html lang="ko"><head><meta charset="utf-8"><title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="AmO_fB2Vdtj6MsqUxRJvRIEspNm5RPhr2lLK418Mt1Q">
 <meta name="google-site-verification" content="h-6Idn_4oPC2HS6bXIvs9THONOThYiX6Czvnk90rQpY">
+<meta name="naver-site-verification" content="fe33139ffab2b71b2fc44eff137e6f742bb3c2b1">
 <link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
 <link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css"></head><body>
 <nav><a href="{up or './'}"><b>왜 틀렸을까 수학</b></a><a href="{up}about/">소개</a></nav>
