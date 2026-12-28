@@ -1,0 +1,12 @@
+name: 검색엔진에 알리기
+on:
+  workflow_run: {workflows: [pages-build-deployment], types: [completed], branches: [main]}
+permissions: {contents: read}
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ads/indexnow.py

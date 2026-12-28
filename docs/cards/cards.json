@@ -1,0 +1,238 @@
+{
+ "hash": {
+  "m1-prime-1": "c69228a05c6e",
+  "m2-decimal-1": "c81d422c75a7",
+  "m3-root-1": "cd94a16d5441",
+  "h-suneung-1-1": "aec76d296ab3",
+  "m1-prime-2": "bd80d7b5e55a",
+  "m2-decimal-2": "5996b5a7951d",
+  "m3-root-2": "88104561dfb1",
+  "h-suneung-1-2": "e17e0f97b2d6",
+  "m1-prime-3": "f67d1d5aa910",
+  "m2-decimal-3": "a38f51a05626",
+  "m3-root-3": "ee5721d69085",
+  "h-suneung-1-3": "9dedac7297bc",
+  "m1-prime-4": "d4fdcb2fc445",
+  "m2-decimal-4": "4f96bbc223a7",
+  "m3-root-4": "c2d02296cab3",
+  "m1-prime-5": "58762bcc8bb7",
+  "m2-decimal-5": "6268d6535afc",
+  "m3-root-5": "a0d64fa2e0f6",
+  "m1-prime-6": "37a12ed86a9d",
+  "m2-decimal-6": "fcd5f5455221",
+  "m3-root-6": "e31dd73a9783",
+  "m1-prime-7": "a754bb374d0f",
+  "m2-decimal-7": "0577ecfe604f",
+  "m3-root-7": "3a318a7f3e1f",
+  "m1-prime-8": "177a8cce296e",
+  "m2-decimal-8": "859b69488450",
+  "m3-root-8": "fae140ca49cf",
+  "m1-prime-9": "610d452f99de",
+  "m2-decimal-9": "475dabad47dd",
+  "m3-root-9": "9e91ac18c356",
+  "m1-prime-10": "1fe2cf91e907",
+  "m2-decimal-10": "db65834ffec8",
+  "m3-root-10": "45b6b1d39125",
+  "og": "e760b26f755c"
+ },
+ "cards": [
+  {
+   "id": "m1-prime-1",
+   "url": "https://whymath1023.github.io/m1-prime/#q1",
+   "text": "[중1] 소수와 합성수\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 2, 3, 5, 7로 차례로 나누어 보기\n\nhttps://whymath1023.github.io/m1-prime/#q1\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 소수와 합성수"
+  },
+  {
+   "id": "m2-decimal-1",
+   "url": "https://whymath1023.github.io/m2-decimal/#q1",
+   "text": "[중2] 유한소수가 되는 분수\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 먼저 약분하고, 분모에 2와 5만 남는지 보기\n\nhttps://whymath1023.github.io/m2-decimal/#q1\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 유한소수가 되는 분수"
+  },
+  {
+   "id": "m3-root-1",
+   "url": "https://whymath1023.github.io/m3-root/#q1",
+   "text": "[중3] 제곱근의 뜻\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n\nhttps://whymath1023.github.io/m3-root/#q1\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 제곱근의 뜻"
+  },
+  {
+   "id": "h-suneung-1-1",
+   "url": "https://whymath1023.github.io/h-suneung-1/#q1",
+   "text": "[고2·고3] 대수 · 로그\n\n답을 넣으면 바로 채점하고, 짧은 풀이도 볼 수 있어요.\n\nhttps://whymath1023.github.io/h-suneung-1/#q1\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "고2·고3 수학 문제 카드: 대수 · 로그"
+  },
+  {
+   "id": "m1-prime-2",
+   "url": "https://whymath1023.github.io/m1-prime/#q2",
+   "text": "[중1] 소수의 성질\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: ‘모두’, ‘항상’이 나오면 안 되는 예를 찾아보기\n\nhttps://whymath1023.github.io/m1-prime/#q2\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 소수의 성질"
+  },
+  {
+   "id": "m2-decimal-2",
+   "url": "https://whymath1023.github.io/m2-decimal/#q2",
+   "text": "[중2] 순환마디\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 처음 되풀이되는 가장 짧은 부분\n\nhttps://whymath1023.github.io/m2-decimal/#q2\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 순환마디"
+  },
+  {
+   "id": "m3-root-2",
+   "url": "https://whymath1023.github.io/m3-root/#q2",
+   "text": "[중3] 제곱근 구하기\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 주어진 수를 먼저 간단히 하고 제곱근 구하기\n\nhttps://whymath1023.github.io/m3-root/#q2\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 제곱근 구하기"
+  },
+  {
+   "id": "h-suneung-1-2",
+   "url": "https://whymath1023.github.io/h-suneung-1/#q2",
+   "text": "[고2·고3] 미적분Ⅰ · 미분\n\n답을 넣으면 바로 채점하고, 짧은 풀이도 볼 수 있어요.\n\nhttps://whymath1023.github.io/h-suneung-1/#q2\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "고2·고3 수학 문제 카드: 미적분Ⅰ · 미분"
+  },
+  {
+   "id": "m1-prime-3",
+   "url": "https://whymath1023.github.io/m1-prime/#q3",
+   "text": "[중1] 거듭제곱\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 곱하는 수는 아래에, 곱한 횟수는 위에\n\nhttps://whymath1023.github.io/m1-prime/#q3\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 거듭제곱"
+  },
+  {
+   "id": "m2-decimal-3",
+   "url": "https://whymath1023.github.io/m2-decimal/#q3",
+   "text": "[중2] 순환소수의 표현\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 순환마디의 양 끝 숫자 위에만 점 찍기\n\nhttps://whymath1023.github.io/m2-decimal/#q3\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 순환소수의 표현"
+  },
+  {
+   "id": "m3-root-3",
+   "url": "https://whymath1023.github.io/m3-root/#q3",
+   "text": "[중3] 제곱근의 성질\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 루트의 값은 음수가 될 수 없다\n\nhttps://whymath1023.github.io/m3-root/#q3\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 제곱근의 성질"
+  },
+  {
+   "id": "h-suneung-1-3",
+   "url": "https://whymath1023.github.io/h-suneung-1/#q3",
+   "text": "[고2·고3] 대수 · 등차수열\n\n답을 넣으면 바로 채점하고, 짧은 풀이도 볼 수 있어요.\n\nhttps://whymath1023.github.io/h-suneung-1/#q3\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "고2·고3 수학 문제 카드: 대수 · 등차수열"
+  },
+  {
+   "id": "m1-prime-4",
+   "url": "https://whymath1023.github.io/m1-prime/#q4",
+   "text": "[중1] 소인수분해\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 다시 곱해서 원래 수가 나오는지 확인\n\nhttps://whymath1023.github.io/m1-prime/#q4\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 소인수분해"
+  },
+  {
+   "id": "m2-decimal-4",
+   "url": "https://whymath1023.github.io/m2-decimal/#q4",
+   "text": "[중2] 순환소수를 분수로 (1)\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 되풀이되는 숫자의 개수만큼 9\n\nhttps://whymath1023.github.io/m2-decimal/#q4\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 순환소수를 분수로 (1)"
+  },
+  {
+   "id": "m3-root-4",
+   "url": "https://whymath1023.github.io/m3-root/#q4",
+   "text": "[중3] 문자가 있는 제곱근\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 루트를 벗기기 전에 괄호 안의 부호부터\n\nhttps://whymath1023.github.io/m3-root/#q4\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 문자가 있는 제곱근"
+  },
+  {
+   "id": "m1-prime-5",
+   "url": "https://whymath1023.github.io/m1-prime/#q5",
+   "text": "[중1] 소인수\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 소인수 = 소수인 인수. 지수는 빼고 밑만\n\nhttps://whymath1023.github.io/m1-prime/#q5\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 소인수"
+  },
+  {
+   "id": "m2-decimal-5",
+   "url": "https://whymath1023.github.io/m2-decimal/#q5",
+   "text": "[중2] 순환소수를 분수로 (2)\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 분자는 (전체) − (되풀이되지 않는 부분)\n\nhttps://whymath1023.github.io/m2-decimal/#q5\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 순환소수를 분수로 (2)"
+  },
+  {
+   "id": "m3-root-5",
+   "url": "https://whymath1023.github.io/m3-root/#q5",
+   "text": "[중3] 자연수가 되는 조건 (1)\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 소인수분해해서 지수를 모두 짝수로\n\nhttps://whymath1023.github.io/m3-root/#q5\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 자연수가 되는 조건 (1)"
+  },
+  {
+   "id": "m1-prime-6",
+   "url": "https://whymath1023.github.io/m1-prime/#q6",
+   "text": "[중1] 약수의 개수\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 각 지수에 1을 더해서 곱하기\n\nhttps://whymath1023.github.io/m1-prime/#q6\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 약수의 개수"
+  },
+  {
+   "id": "m2-decimal-6",
+   "url": "https://whymath1023.github.io/m2-decimal/#q6",
+   "text": "[중2] 분수로 고치는 식\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 소수점 아래가 똑같은 두 식을 만들어 빼기\n\nhttps://whymath1023.github.io/m2-decimal/#q6\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 분수로 고치는 식"
+  },
+  {
+   "id": "m3-root-6",
+   "url": "https://whymath1023.github.io/m3-root/#q6",
+   "text": "[중3] 자연수가 되는 조건 (2)\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: ‘자연수’인지 ‘정수’인지에 밑줄 긋기\n\nhttps://whymath1023.github.io/m3-root/#q6\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 자연수가 되는 조건 (2)"
+  },
+  {
+   "id": "m1-prime-7",
+   "url": "https://whymath1023.github.io/m1-prime/#q7",
+   "text": "[중1] 제곱인 수 만들기\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 소인수분해해서 홀수인 지수만 짝수로\n\nhttps://whymath1023.github.io/m1-prime/#q7\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 제곱인 수 만들기"
+  },
+  {
+   "id": "m2-decimal-7",
+   "url": "https://whymath1023.github.io/m2-decimal/#q7",
+   "text": "[중2] 유한소수 만들기\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 분모에서 2와 5를 뺀 나머지를 없애기\n\nhttps://whymath1023.github.io/m2-decimal/#q7\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 유한소수 만들기"
+  },
+  {
+   "id": "m3-root-7",
+   "url": "https://whymath1023.github.io/m3-root/#q7",
+   "text": "[중3] 실수의 대소 비교\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 앞의 수는 제곱해서 루트 안으로\n\nhttps://whymath1023.github.io/m3-root/#q7\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 실수의 대소 비교"
+  },
+  {
+   "id": "m1-prime-8",
+   "url": "https://whymath1023.github.io/m1-prime/#q8",
+   "text": "[중1] 최대공약수\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 최대공약수는 공통인 것만, 지수는 작은 쪽\n\nhttps://whymath1023.github.io/m1-prime/#q8\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 최대공약수"
+  },
+  {
+   "id": "m2-decimal-8",
+   "url": "https://whymath1023.github.io/m2-decimal/#q8",
+   "text": "[중2] 소수점 아래 숫자 찾기\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: (자리 번호) ÷ (순환마디 길이)의 나머지만큼 세기\n\nhttps://whymath1023.github.io/m2-decimal/#q8\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 소수점 아래 숫자 찾기"
+  },
+  {
+   "id": "m3-root-8",
+   "url": "https://whymath1023.github.io/m3-root/#q8",
+   "text": "[중3] 무리수 찾기\n\n내가 고른 답이 왜 틀렸는지 확인해 보세요.\n힌트: 루트를 벗길 수 있는지, 소수가 되풀이되는지 확인\n\nhttps://whymath1023.github.io/m3-root/#q8\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 무리수 찾기"
+  },
+  {
+   "id": "m1-prime-9",
+   "url": "https://whymath1023.github.io/m1-prime/#q9",
+   "text": "[중1] 최소공배수\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 최소공배수는 모든 소인수, 지수는 큰 쪽\n\nhttps://whymath1023.github.io/m1-prime/#q9\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 최소공배수"
+  },
+  {
+   "id": "m2-decimal-9",
+   "url": "https://whymath1023.github.io/m2-decimal/#q9",
+   "text": "[중2] 유리수와 소수\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 유리수 = 유한소수 또는 순환소수로 나타나는 수\n\nhttps://whymath1023.github.io/m2-decimal/#q9\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 유리수와 소수"
+  },
+  {
+   "id": "m3-root-9",
+   "url": "https://whymath1023.github.io/m3-root/#q9",
+   "text": "[중3] 근호를 포함한 계산\n\n틀린 답을 골라도 괜찮아요. 왜 틀렸는지 바로 알려줘요.\n힌트: 유리화하고, 간단히 하고, 같은 루트끼리 모으기\n\nhttps://whymath1023.github.io/m3-root/#q9\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 근호를 포함한 계산"
+  },
+  {
+   "id": "m1-prime-10",
+   "url": "https://whymath1023.github.io/m1-prime/#q10",
+   "text": "[중1] 최대공약수의 활용\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 구한 값이 길이인지 장수인지 마지막에 확인\n\nhttps://whymath1023.github.io/m1-prime/#q10\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중1 수학 문제 카드: 최대공약수의 활용"
+  },
+  {
+   "id": "m2-decimal-10",
+   "url": "https://whymath1023.github.io/m2-decimal/#q10",
+   "text": "[중2] 순환소수의 대소 비교\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 순환소수를 분수로 바꾼 뒤 비교\n\nhttps://whymath1023.github.io/m2-decimal/#q10\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중2 수학 문제 카드: 순환소수의 대소 비교"
+  },
+  {
+   "id": "m3-root-10",
+   "url": "https://whymath1023.github.io/m3-root/#q10",
+   "text": "[중3] 정수 부분과 소수 부분\n\n답을 고르면 바로 채점하고, 틀린 이유까지 알려줘요.\n힌트: 범위를 끝까지 쓰고 정수 부분 정하기\n\nhttps://whymath1023.github.io/m3-root/#q10\n\nAI를 활용해 만든 무료 문제예요. 가입은 필요 없어요.",
+   "alt": "중3 수학 문제 카드: 정수 부분과 소수 부분"
+  }
+ ]
+}

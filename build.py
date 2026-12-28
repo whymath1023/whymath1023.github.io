@@ -2,6 +2,7 @@
 import re,sys,html,importlib,pathlib,datetime
 ROOT=pathlib.Path(__file__).parent;OUT=ROOT/'docs'
 BASE='https://whymath1023.github.io/'
+INDEXNOW='22e7cab15271931ea752d19047aaffeb' # 검색엔진에 새 글을 알릴 때 쓰는 공개 확인용 값. 비밀이 아니다.
 PLAN={1:['소인수분해','정수와 유리수','문자와 식','일차방정식','좌표평면과 그래프'],2:['유리수와 순환소수','식의 계산','일차부등식','연립방정식','일차함수'],3:['제곱근과 실수','다항식의 곱셈과 인수분해','이차방정식','이차함수']}
 SV='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.3 12.5 2.6 11 5.6 19.2 10 .7"/></svg>'
 def math(s):
@@ -49,7 +50,7 @@ def page(path,title,desc,body,depth):
 <meta name="google-site-verification" content="AmO_fB2Vdtj6MsqUxRJvRIEspNm5RPhr2lLK418Mt1Q">
 <meta name="google-site-verification" content="h-6Idn_4oPC2HS6bXIvs9THONOThYiX6Czvnk90rQpY">
 <meta name="naver-site-verification" content="fe33139ffab2b71b2fc44eff137e6f742bb3c2b1">
-<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
+<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}cards/og.png">
 <link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css"></head><body>
 <nav><a href="{up or './'}"><b>왜 틀렸을까 수학</b></a><a href="{up}about/">소개</a></nav>
 {body}
@@ -119,7 +120,7 @@ def main():
     hg='<h2>고등학교</h2><div class="gr"><ul>'+''.join(f'<li><a href="{u.SLUG}/">{u.KIND} · {u.NAME}</a></li>' for u in hs)+'<li><span>고1 공통수학, 대수, 미적분Ⅰ, 확률과 통계 · 준비 중</span></li></ul></div>' if hs else ''
     F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중·고등 수학 문제','중학교와 고등학교 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',f'<header class="top"><h1>왜 틀렸을까?</h1><p>틀린 답을 고르면 왜 틀렸는지 알려주는 중·고등 수학 문제예요. 무료이고, 가입하지 않아도 돼요.</p></header><main><div class="gr">{gr}</div>{hg}</main>',0)
     F['about/index.html']=page('about/','소개 | 왜 틀렸을까 수학','왜 틀렸을까 수학 사이트 소개와 오류 신고, 개인정보 안내','''<main><h1>소개</h1><p>해설을 읽어도 같은 문제를 또 틀릴 때가 있어요. 그래서 답마다 ‘왜 틀렸을까?’를 따로 적었어요.</p><h2>어떻게 만드나요</h2><p>AI를 활용해 문제와 해설을 만들고, 정답은 프로그램으로 검산해요. 그래도 설명이 틀리거나 어색할 수 있어요.</p><h2>잘못된 곳을 발견했다면</h2><p><a href="https://github.com/whymath1023/whymath1023.github.io/issues">GitHub 이슈</a>에 단원과 문제 번호를 남겨주세요. 글은 누구나 볼 수 있으니 이름이나 연락처는 적지 마세요.</p><h2>개인정보</h2><p>이름, 연락처, 문제를 푼 기록을 모으지 않아요. 점수는 화면에만 보이고 페이지를 닫으면 사라져요. 글꼴은 Google Fonts에서 불러와요.</p></main>''',1)
-    F.update({'style.css':CSS,'quiz.js':JS,'high.js':HJS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1f3f8f"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
+    F.update({INDEXNOW+'.txt':INDEXNOW,'style.css':CSS,'quiz.js':JS,'high.js':HJS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1f3f8f"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
      'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/']+[u.SLUG+'/' for u in us+hs])+'</urlset>\n'})
     for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
     print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us),*(f'{u.KIND} {u.NAME}' for u in hs))
