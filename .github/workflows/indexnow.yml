@@ -1,12 +1,13 @@
 name: 검색엔진에 알리기
 on:
-  workflow_run: {workflows: [pages-build-deployment], types: [completed], branches: [main]}
+  push: {branches: [main], paths: ['docs/**']}
+  workflow_dispatch:
 permissions: {contents: read}
+concurrency: {group: indexnow, cancel-in-progress: true}
 jobs:
   notify:
-    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - run: python3 ads/indexnow.py
+      - run: python3 indexnow.py
