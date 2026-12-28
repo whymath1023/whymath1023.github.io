@@ -4,6 +4,18 @@ ROOT=pathlib.Path(__file__).parent;OUT=ROOT/'docs'
 BASE='https://whymath1023.github.io/'
 INDEXNOW='22e7cab15271931ea752d19047aaffeb' # 검색엔진에 새 글을 알릴 때 쓰는 공개 확인용 값. 비밀이 아니다.
 PLAN={1:['소인수분해','정수와 유리수','문자와 식','일차방정식','좌표평면과 그래프'],2:['유리수와 순환소수','식의 계산','일차부등식','연립방정식','일차함수'],3:['제곱근과 실수','다항식의 곱셈과 인수분해','이차방정식','이차함수']}
+# 고등 단원 순서. 새 단원은 HORDER대로 과목을 돌아가며, 과목 안에서는 앞에서부터 하나씩 만든다.
+HPLAN={'공통수학1':['다항식의 연산','나머지정리와 인수분해','복소수와 이차방정식','이차방정식과 이차함수','여러 가지 방정식과 부등식','순열과 조합','행렬과 그 연산'],
+ '공통수학2':['평면좌표와 직선의 방정식','원의 방정식','도형의 이동','집합','명제','함수','유리함수와 무리함수'],
+ '대수':['지수와 로그','지수함수와 로그함수','삼각함수','사인법칙과 코사인법칙','등차수열과 등비수열','수열의 합과 수학적 귀납법'],
+ '미적분Ⅰ':['함수의 극한','함수의 연속','미분계수와 도함수','도함수의 활용','부정적분과 정적분','정적분의 활용'],
+ '확률과 통계':['여러 가지 순열과 중복조합','이항정리','확률의 뜻과 활용','조건부확률','확률분포','통계적 추정']}
+HORDER=[['공통수학1','공통수학2'],['대수'],['미적분Ⅰ'],['확률과 통계']] # 공통수학2는 공통수학1이 끝난 뒤
+def next_high(done):
+    """다음에 만들 고등 단원 (과목, 이름). 만든 수가 가장 적은 묶음이 먼저다. 모두 있으면 None"""
+    G=[[(b,n) for b in g for n in HPLAN[b]] for g in HORDER]
+    G=[(sum(x in done for x in g),i,next(x for x in g if x not in done)) for i,g in enumerate(G) if any(x not in done for x in g)]
+    return min(G)[2] if G else None
 SV='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.3 12.5 2.6 11 5.6 19.2 10 .7"/></svg>'
 def math(s):
     """$...$ 안의 문법: r{x} 루트, f{a}{b} 분수, d{3} 순환소수 점, ^2 또는 ^{12} 지수"""
@@ -74,8 +86,8 @@ def high(u):
         box=f'<form class="ans" data-v="{v}"><label for="h{n}">답</label><input id="h{n}" inputmode="text" autocomplete="off"><button>채점</button></form><p class="r" role="status"></p>' if v is not None else '<p class="t">논술형이에요. 종이에 끝까지 써 본 뒤 풀이를 확인하세요.</p>'
         qs+=f'''<section class="q h" id="q{n}"><b class="n">{n}</b><div><h3><span class="lv lv{'하중상도'.index(lv[0])}">{lv}</span> {t}</h3><div class="m">{M(q)}</div>{box}<details><summary>답과 풀이</summary><p><b>답</b> {M(a)}</p><div>{M(s)}</div></details></div></section>
 '''
-    body=f'''<header class="top"><p>{u.KIND} 수학</p><h1>{u.NAME}</h1><p>{u.DESC}</p></header><main><p class="key"><b>하</b> 쉬운 3점 · <b>중</b> 어려운 3점~쉬운 4점 · <b>상</b> 어려운 4점 · <b>도전</b> 최고난도와 논술. 난이도는 추정이에요.</p>{qs}<a class="btn" href="../">다른 단원 보기</a></main><script src="../high.js"></script>'''
-    return page(f'{u.SLUG}/',f'{u.KIND} {u.NAME} | 왜 틀렸을까 수학',f'{u.KIND} 수학 {u.NAME}. {u.DESC}. 답을 넣으면 바로 채점하고 짧은 풀이를 볼 수 있습니다.',body,1)
+    body=f'''<header class="top"><p>{u.KIND} {getattr(u,'SUBJ','수학')}</p><h1>{u.NAME}</h1><p>{u.DESC}</p></header><main><p class="key"><b>하</b> 쉬운 3점 · <b>중</b> 어려운 3점~쉬운 4점 · <b>상</b> 어려운 4점 · <b>도전</b> 최고난도와 논술. 난이도는 추정이에요.</p>{qs}<a class="btn" href="../">다른 단원 보기</a></main><script src="../high.js"></script>'''
+    return page(f'{u.SLUG}/',f'{u.KIND} {u.NAME} 문제'+(f' ({u.SUBJ})' if hasattr(u,'SUBJ') else '')+' | 왜 틀렸을까 수학',f'{u.KIND} 수학 {u.NAME}. {u.DESC}. 답을 넣으면 바로 채점하고 짧은 풀이를 볼 수 있습니다.',body,1)
 def posts(us):
     """단원 파일의 BLOG를 글로 만든다. 최근 단원이 앞에 온다."""
     P=[]
@@ -116,7 +128,7 @@ a{color:var(--link)}main{padding:12px 18px 40px}h1,h2{font-weight:900;line-heigh
 .ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button,.btn{font:inherit;min-height:48px;padding:9px 18px;border-radius:6px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer;text-align:left}button:disabled{cursor:default;opacity:1;color:inherit}.ok{border:3px solid var(--link)!important;font-weight:700}.no{border:3px solid var(--red)!important}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .fb p{margin:12px 0 0}.r{font-weight:900;font-size:20px}.w{background:var(--tint);padding:13px 15px}.w b{color:var(--red)}.art{max-width:680px}.art h1{font-size:clamp(28px,7vw,38px);margin:24px 0 8px}.art .m{margin:12px 0}.art .c{padding-left:1.2em}.art .w{padding:13px 15px;margin:10px 0}.art .btn{background:#1f3f8f;color:#fff}details{margin-top:12px}summary{cursor:pointer;padding:8px 0;color:var(--link)}
 .res{background:#1f3f8f;color:#fff;padding:26px 24px 30px;margin-top:20px}.res h2{margin:0}.sc{font-size:56px;font-weight:900;margin:0;line-height:1.3}.res button,.btn{display:inline-block;background:#fff;color:#1f3f8f;border:0;font-weight:700;text-decoration:none;margin-top:16px}.res a.l{color:#fff}
-.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}.gr ul{list-style:none;padding:0;margin:0}.gr li{border-top:1px solid var(--line)}.gr li>*{display:block;padding:12px 0}.gr li a{font-weight:700}.gr span{opacity:.75}
+.pl{list-style:none;padding:0;margin:0 0 30px}.pl a{display:block;padding:12px 0;font-weight:700}.sj{font-size:20px;font-weight:900;margin:0 0 10px}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}.gr ul{list-style:none;padding:0;margin:0}.gr li,.pl li{border-top:1px solid var(--line)}.gr li>*{display:block;padding:12px 0}.gr li a{font-weight:700}.gr span{opacity:.75}
 footer{padding:24px 18px 40px;font-size:14px}
 .mx{font-family:"Times New Roman",Georgia,serif;font-size:1.12em}.o{margin:0 .22em}.mx sup{font-size:.68em;line-height:0;margin-left:.05em}.rt{display:inline-block;position:relative;padding-left:.62em;white-space:nowrap;margin:0 .1em;line-height:1.2}.rt>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}.rt path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.rb{display:inline-block;border-top:1.5px solid;padding:.08em .12em 0 .08em}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span+span{border-top:1.5px solid;padding-top:.08em}.dt{position:relative;display:inline-block}.dt:before{content:"";position:absolute;left:50%;top:.12em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:currentColor}.mx sub{font-size:.68em;line-height:0}.lv{border:1.5px solid;border-radius:4px;padding:1px 8px;font-weight:700}.lv2{background:#1f3f8f;color:#fff;border-color:#1f3f8f}.lv3{background:#a8430a;color:#fff;border-color:#a8430a}.ans{display:flex;gap:10px;align-items:center;margin-top:18px}.ans input{font:inherit;width:120px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:none;color:inherit}.h .r{margin:10px 0 0;min-height:1.6em}.t{font-size:15px}.key{font-size:15px;margin:24px 0}main>.btn{border:1.5px solid var(--line)}.box{display:block;border:1px solid var(--line);padding:12px;margin-top:10px;line-height:2.4}
@@ -147,12 +159,17 @@ def main():
     P=posts(us);F|={f'blog/{p[2]}/index.html':post(p,P) for p in P}|{'blog/index.html':blog(P),'blog/rss.xml':rss(P)}
     done={u.NAME:u for u in us}
     gr=''.join(f'<section><h2>중{g}</h2><ul>'+''.join(f'<li><a href="{done[n].SLUG}/">{n} ({len(done[n].Q)}문제)</a></li>' if n in done else f'<li><span>{n} · 준비 중</span></li>' for n in ns)+'</ul></section>' for g,ns in PLAN.items())
-    hg='<h2>고등학교</h2><div class="gr"><ul>'+''.join(f'<li><a href="{u.SLUG}/">{u.KIND} · {u.NAME}</a></li>' for u in hs)+'<li><span>고1 공통수학, 대수, 미적분Ⅰ, 확률과 통계 · 준비 중</span></li></ul></div>' if hs else ''
+    hd={(u.SUBJ,u.NAME):u for u in hs if hasattr(u,'SUBJ')};assert all(n in HPLAN[b] for b,n in hd),'HPLAN에 없는 고등 단원'
+    hg='<h2>고등학교</h2><ul class="pl">'+''.join(f'<li><a href="{u.SLUG}/">{u.KIND} · {u.NAME}</a></li>' for u in hs if not hasattr(u,'SUBJ'))+'</ul><div class="gr">'
+    for b,ns in HPLAN.items():
+        wait=[n for n in ns if (b,n) not in hd]
+        hg+=f'<section><h3 class="sj">{b}</h3><ul>'+''.join(f'<li><a href="{hd[b,n].SLUG}/">{n} ({len(hd[b,n].Q)}문제)</a></li>' for n in ns if (b,n) in hd)+(f'<li><span>준비 중: {", ".join(wait)}</span></li>' if wait else '')+'</ul></section>'
+    hg+='</div>'
     F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중·고등 수학 문제','중학교와 고등학교 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',f'<header class="top"><h1>왜 틀렸을까?</h1><p>틀린 답을 고르면 왜 틀렸는지 알려주는 중·고등 수학 문제예요. 무료이고, 가입하지 않아도 돼요.</p></header><main><div class="gr">{gr}</div>{hg}</main>',0)
     F['about/index.html']=page('about/','소개 | 왜 틀렸을까 수학','왜 틀렸을까 수학 사이트 소개와 오류 신고, 개인정보 안내','''<main><h1>소개</h1><p>해설을 읽어도 같은 문제를 또 틀릴 때가 있어요. 그래서 답마다 ‘왜 틀렸을까?’를 따로 적었어요.</p><h2>어떻게 만드나요</h2><p>AI를 활용해 문제와 해설을 만들고, 정답은 프로그램으로 검산해요. 그래도 설명이 틀리거나 어색할 수 있어요.</p><h2>잘못된 곳을 발견했다면</h2><p><a href="https://github.com/whymath1023/whymath1023.github.io/issues">GitHub 이슈</a>에 단원과 문제 번호를 남겨주세요. 글은 누구나 볼 수 있으니 이름이나 연락처는 적지 마세요.</p><h2>개인정보</h2><p>이름, 연락처, 문제를 푼 기록을 모으지 않아요. 점수는 화면에만 보이고 페이지를 닫으면 사라져요. 글꼴은 Google Fonts에서 불러와요.</p></main>''',1)
     F.update({INDEXNOW+'.txt':INDEXNOW,'style.css':CSS,'quiz.js':JS,'high.js':HJS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1f3f8f"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
      'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/','blog/']+[u.SLUG+'/' for u in us+hs]+[f'blog/{p[2]}/' for p in P])+'</urlset>\n'})
     for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
     (OUT/'blog/og.png').write_bytes((ROOT/'blog/og.png').read_bytes())
-    print(f'블로그 글 {len(P)}개');print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us),*(f'{u.KIND} {u.NAME}' for u in hs))
+    print('다음 고등 단원:',next_high(hd) or '없음');print(f'블로그 글 {len(P)}개');print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us),*(f'{u.KIND} {u.NAME}' for u in hs))
 if __name__=='__main__': main()
