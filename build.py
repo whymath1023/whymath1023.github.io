@@ -93,10 +93,34 @@ def posts(us):
     P=[]
     for u in us:
         if not hasattr(u,'BLOG'): print('블로그 글 없음:',u.SLUG);continue
-        assert {n for b in u.BLOG for n in b[3]}==set(range(1,len(u.Q)+1)),('블로그에서 빠진 문제',u.SLUG)
+        assert not hasattr(u,'G') or {n for b in u.BLOG for n in b[3]}==set(range(1,len(u.Q)+1)),('블로그에서 빠진 문제',u.SLUG)
         P+=[(u,datetime.date.fromisoformat(u.BLOG_DATE),*b) for b in u.BLOG]
     P.sort(key=lambda p:p[1],reverse=True);assert len({p[2] for p in P})==len(P),'주소가 겹침';return P
-def post(p,P):
+def lab(u): return f'중{u.G}' if hasattr(u,'G') else u.KIND
+def lvs(qs): return ' · '.join(f'{v} {n}' for v in('하','중','상','도전') if (n:=sum(q[0]==v for q in qs)))
+def hq(q,n,tip=''):
+    """블로그에 싣는 고등 문제 하나"""
+    lv,t,ask,a,_,s=q
+    return f'<section class="h"><h2>{t}</h2><p class="t"><span class="lv lv{'하중상도'.index(lv[0])}">{lv}</span></p><div class="m">{M(ask)}</div>'+(f'<p class="w"><b>풀기 전에 생각할 것</b><br>{M(tip)}</p>' if tip else '')+f'<details><summary>답과 풀이</summary><p><b>답</b> {M(a)}</p><div>{M(s)}</div></details></section>'
+def ad(hs): return f'<p>고등학생이라면 <a href="../high-school/">난이도별 고등 수학 문제 {sum(len(h.Q) for h in hs)}개</a>도 풀어보세요.</p>'
+def highpost(p,P):
+    u,day,slug,title,intro,ns=p;b=''.join(hq(u.Q[n-1],n,tip) for n,tip in ns);on={n for n,_ in ns}
+    rest=''.join(f'<li><a href="../../{u.SLUG}/#q{n}">{q[1]}</a> ({q[0]})</li>' for n,q in enumerate(u.Q,1) if n not in on)
+    more=''.join(f'<li><a href="../{x[2]}/">{x[3]}</a></li>' for x in P if not hasattr(x[0],'G') and x is not p)
+    body=f'<main class="art"><p class="t">{u.KIND} 수학 · {u.NAME} · <time datetime="{day}">{day.year}년 {day.month}월 {day.day}일</time></p><h1>{title}</h1><p>{M(intro)}</p>{b}<h2>나머지 문제도 풀어보기</h2><p>같은 묶음의 다른 문제예요. 답을 넣으면 바로 채점하고 짧은 풀이를 볼 수 있어요. 무료이고 가입하지 않아도 돼요.</p><ul>{rest}</ul><p><a class="btn" href="../../{u.SLUG}/">{u.NAME} 풀러 가기</a></p><h2>이어서 읽기</h2><ul><li><a href="../high-school/">고등 수학 문제 전체 보기</a></li>{more}</ul></main>'
+    return page(f'blog/{slug}/',f'{title} | {u.KIND} 수학',f'{u.KIND} {u.NAME}. '+text(intro),body,2)
+def highad(hs,P):
+    """고등 문제 소개 글. 단원이 늘면 개수와 목록이 저절로 바뀐다."""
+    Q=[q for u in hs for q in u.Q];n=len(Q)
+    li=''.join(f'<li><a href="../../{u.SLUG}/">{u.KIND} · {u.NAME}</a><span>{u.DESC}<br>{len(u.Q)}문제 ({lvs(u.Q)})</span></li>' for u in hs)
+    more=''.join(f'<li><a href="../{x[2]}/">{x[3]}</a></li>' for x in P if not hasattr(x[0],'G'))
+    k,q=next((k,q) for k,q in enumerate(hs[-1].Q,1) if q[4] is not None)
+    body=f'''<main class="art"><h1>고등 수학 문제 {n}개, 난이도별로 무료로 풀어보세요</h1><p>왜 틀렸을까 수학에는 중학교 문제뿐 아니라 고등학교 문제도 있어요. 쉬운 3점 수준부터 논술 수준까지 섞여 있어서, 어디에서 막히는지 확인하기 좋아요. 가입하지 않아도 돼요.</p>
+<h2>난이도는 네 단계예요</h2><ul><li><b>하</b> 모의고사와 수능의 쉬운 3점</li><li><b>중</b> 어려운 3점에서 쉬운 4점</li><li><b>상</b> 어려운 4점</li><li><b>도전</b> 최고난도와 대학 논술</li></ul><p>지금은 {lvs(Q)}문제가 있어요. 난이도는 추정이에요. 기출 문제를 옮긴 것이 아니라 새로 만든 문제예요.</p>
+<h2>풀 수 있는 문제</h2><ul class="pl">{li}</ul><h2>한 문제 맛보기</h2>{hq(q,k).replace('<h2>','<h3><b>').replace('</h2>','</b></h3>')}<p><a class="btn" href="../../{hs[-1].SLUG}/">{hs[-1].NAME} 풀러 가기</a></p>
+<h2>풀이 방법이 궁금하다면</h2><ul>{more}</ul></main>'''
+    return page('blog/high-school/',f'고등 수학 난이도별 문제 {n}개 무료 | 왜 틀렸을까 수학',f'고등 수학 문제 {n}개를 쉬운 3점 수준부터 대학 논술 수준까지 난이도별로 무료로 풀어보세요. 답을 넣으면 바로 채점하고 풀이를 볼 수 있습니다.',body,2)
+def post(p,P,hs):
     u,day,slug,title,intro,ns=p;b=''
     for n in ns:
         t,q,ch,s,k=u.Q[n-1]
@@ -104,19 +128,20 @@ def post(p,P):
         b+='<h3><b>이 답을 골랐다면</b></h3>'+''.join(f'<p class="w"><b>{M(c.rstrip("."))}</b><br>{M(w)}</p>' for c,w in ch if w)
         b+=f'<p><b>정답</b> {next(M(c) for c,w in ch if w is None)}</p><p><b>풀이</b> {M(s)}</p><p><b>기억할 것</b> {M(k)}</p>'
     more=''.join(f'<li><a href="../{x[2]}/">{x[3]}</a></li>' for x in P if x[0] is u and x is not p)
-    body=f'<main class="art"><p class="t">중{u.G} 수학 · {u.NAME} · <time datetime="{day}">{day.year}년 {day.month}월 {day.day}일</time></p><h1>{title}</h1><p>{M(intro)}</p>{b}<h2>직접 풀어보기</h2><p>같은 단원 문제 {len(u.Q)}개를 풀면 바로 채점하고, 틀린 답마다 이유를 알려줘요. 무료이고 가입하지 않아도 돼요.</p><p><a class="btn" href="../../{u.SLUG}/">{u.NAME} 문제 풀기</a></p><h2>이어서 읽기</h2><ul>{more}</ul></main>'
+    body=f'<main class="art"><p class="t">중{u.G} 수학 · {u.NAME} · <time datetime="{day}">{day.year}년 {day.month}월 {day.day}일</time></p><h1>{title}</h1><p>{M(intro)}</p>{b}<h2>직접 풀어보기</h2><p>같은 단원 문제 {len(u.Q)}개를 풀면 바로 채점하고, 틀린 답마다 이유를 알려줘요. 무료이고 가입하지 않아도 돼요.</p><p><a class="btn" href="../../{u.SLUG}/">{u.NAME} 문제 풀기</a></p><h2>이어서 읽기</h2><ul>{more}</ul>{ad(hs) if hs else ""}</main>'
     return page(f'blog/{slug}/',f'{title} | 중{u.G} 수학',f'중{u.G} {u.NAME}. '+text(intro),body,2)
 def text(t):
     """검색 결과와 RSS에 쓸 글. 수식을 √9, 2³ 같은 일반 글자로 바꾼다."""
     t=t.replace('$','');t=re.sub(r'\^(?:\{(\d+)\}|(\d))',lambda m:(m[1] or m[2]).translate(str.maketrans('0123456789','⁰¹²³⁴⁵⁶⁷⁸⁹')),t)
     t=re.sub(r'r\{([^{}]*)\}',lambda m:'√'+(m[1] if m[1].isdecimal() else f'({m[1]})'),t)
     assert not re.search(r'[{}^]',t),('여는 글에는 간단한 수식만',t);return t
-def blog(P):
-    li=''.join(f'<li><a href="{p[2]}/">{p[3]}</a><span>중{p[0].G} · {p[0].NAME}</span></li>' for p in P)
-    return page('blog/','중학 수학 자주 틀리는 문제와 이유 | 왜 틀렸을까 수학 블로그','중학 수학에서 자주 하는 실수를 문제와 함께 설명합니다. 왜 그 답이 나왔는지, 어떻게 고치면 되는지 확인해 보세요.',f'<main class="gr art"><section><h1>블로그</h1><p>틀린 답이 나온 이유를 문제와 함께 설명해요.</p><ul class="pl">{li}</ul></section></main>',1)
+def blog(P,hs):
+    li=lambda g:'<ul class="pl">'+''.join(f'<li><a href="{p[2]}/">{p[3]}</a><span>{lab(p[0])} · {p[0].NAME}</span></li>' for p in P if hasattr(p[0],'G')==g)+'</ul>'
+    hi=f'<h2>고등 수학</h2><p><a class="btn" href="high-school/">고등 수학 문제 {sum(len(h.Q) for h in hs)}개 보기</a></p>{li(False)}' if hs else ''
+    return page('blog/','중·고등 수학 자주 틀리는 문제와 푸는 법 | 왜 틀렸을까 수학 블로그','중학 수학에서 자주 하는 실수와 고등 수학 문제를 푸는 방법을 문제와 함께 설명합니다.',f'<main class="gr art"><section><h1>블로그</h1><p>자주 틀리는 이유와 푸는 방법을 문제와 함께 설명해요.</p>{hi}<h2>중학 수학</h2>{li(True)}</section></main>',1)
 def rss(P):
     E=html.escape;D=lambda d:d.strftime('%a, %d %b %Y 09:00:00 +0900')
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>왜 틀렸을까 수학</title><link>{BASE}blog/</link><description>중학 수학에서 자주 틀리는 이유</description><language>ko</language>'+''.join(f'<item><title>{E(p[3])}</title><link>{BASE}blog/{p[2]}/</link><guid>{BASE}blog/{p[2]}/</guid><pubDate>{D(p[1])}</pubDate><description>{E(text(p[4]))}</description></item>\n' for p in P)+'</channel></rss>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>왜 틀렸을까 수학</title><link>{BASE}blog/</link><description>중·고등 수학에서 자주 틀리는 이유와 푸는 방법</description><language>ko</language>'+''.join(f'<item><title>{E(p[3])}</title><link>{BASE}blog/{p[2]}/</link><guid>{BASE}blog/{p[2]}/</guid><pubDate>{D(p[1])}</pubDate><description>{E(text(p[4]))}</description></item>\n' for p in P)+'</channel></rss>\n'
 CSS='''@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap");
 :root{color-scheme:light dark;--bg:#fff;--ink:#1a2140;--link:#1f3f8f;--red:#c01c30;--line:#c5cbdf;--tint:#fdeaec}
 @media(prefers-color-scheme:dark){:root{--bg:#12172a;--ink:#eef0fa;--link:#a9bdfa;--red:#ff8590;--line:#46507a;--tint:#3a1c2a}}
@@ -156,7 +181,8 @@ def main():
     for u in hs:
         assert all(q[0] in('하','중','상','도전') and len(q)==6 for q in u.Q);u.check()
     F={u.SLUG+'/index.html':unit(u) for u in us}|{u.SLUG+'/index.html':high(u) for u in hs}
-    P=posts(us);F|={f'blog/{p[2]}/index.html':post(p,P) for p in P}|{'blog/index.html':blog(P),'blog/rss.xml':rss(P)}
+    P=posts(us+hs);F|={f'blog/{p[2]}/index.html':post(p,P,hs) if hasattr(p[0],'G') else highpost(p,P) for p in P}|{'blog/index.html':blog(P,hs),'blog/rss.xml':rss(P)}
+    if hs: F['blog/high-school/index.html']=highad(hs,P)
     done={u.NAME:u for u in us}
     gr=''.join(f'<section><h2>중{g}</h2><ul>'+''.join(f'<li><a href="{done[n].SLUG}/">{n} ({len(done[n].Q)}문제)</a></li>' if n in done else f'<li><span>{n} · 준비 중</span></li>' for n in ns)+'</ul></section>' for g,ns in PLAN.items())
     hd={(u.SUBJ,u.NAME):u for u in hs if hasattr(u,'SUBJ')};assert all(n in HPLAN[b] for b,n in hd),'HPLAN에 없는 고등 단원'
@@ -168,7 +194,7 @@ def main():
     F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중·고등 수학 문제','중학교와 고등학교 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',f'<header class="top"><h1>왜 틀렸을까?</h1><p>틀린 답을 고르면 왜 틀렸는지 알려주는 중·고등 수학 문제예요. 무료이고, 가입하지 않아도 돼요.</p></header><main><div class="gr">{gr}</div>{hg}</main>',0)
     F['about/index.html']=page('about/','소개 | 왜 틀렸을까 수학','왜 틀렸을까 수학 사이트 소개와 오류 신고, 개인정보 안내','''<main><h1>소개</h1><p>해설을 읽어도 같은 문제를 또 틀릴 때가 있어요. 그래서 답마다 ‘왜 틀렸을까?’를 따로 적었어요.</p><h2>어떻게 만드나요</h2><p>AI를 활용해 문제와 해설을 만들고, 정답은 프로그램으로 검산해요. 그래도 설명이 틀리거나 어색할 수 있어요.</p><h2>잘못된 곳을 발견했다면</h2><p><a href="https://github.com/whymath1023/whymath1023.github.io/issues">GitHub 이슈</a>에 단원과 문제 번호를 남겨주세요. 글은 누구나 볼 수 있으니 이름이나 연락처는 적지 마세요.</p><h2>개인정보</h2><p>이름, 연락처, 문제를 푼 기록을 모으지 않아요. 점수는 화면에만 보이고 페이지를 닫으면 사라져요. 글꼴은 Google Fonts에서 불러와요.</p></main>''',1)
     F.update({INDEXNOW+'.txt':INDEXNOW,'style.css':CSS,'quiz.js':JS,'high.js':HJS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1f3f8f"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
-     'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/','blog/']+[u.SLUG+'/' for u in us+hs]+[f'blog/{p[2]}/' for p in P])+'</urlset>\n'})
+     'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/','blog/']+[u.SLUG+'/' for u in us+hs]+[f'blog/{p[2]}/' for p in P]+['blog/high-school/']*bool(hs))+'</urlset>\n'})
     for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
     (OUT/'blog/og.png').write_bytes((ROOT/'blog/og.png').read_bytes())
     print('다음 고등 단원:',next_high(hd) or '없음');print(f'블로그 글 {len(P)}개');print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us),*(f'{u.KIND} {u.NAME}' for u in hs))
