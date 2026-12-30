@@ -206,5 +206,7 @@ def main():
      'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/','blog/']+[u.SLUG+'/' for u in us+hs]+[f'blog/{p[2]}/' for p in P]+['blog/high-school/']*bool(hs))+'</urlset>\n'})
     for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
     (OUT/'blog/og.png').write_bytes((ROOT/'blog/og.png').read_bytes())
+    (OUT/'reels').mkdir(exist_ok=True)
+    for p in (ROOT/'reels').glob('*.mp4'): (OUT/'reels'/p.name).write_bytes(p.read_bytes())
     print('다음 고등 단원:',next_high(hd) or '없음');print(f'블로그 글 {len(P)}개');print('검산 통과:',', '.join(f'중{u.G} {u.NAME} {len(u.Q)}문제' for u in us),*(f'{u.KIND} {u.NAME}' for u in hs))
 if __name__=='__main__': main()
