@@ -1,6 +1,12 @@
 # 왜 틀렸을까 수학
 
-틀린 답을 고르면 왜 틀렸는지 알려주는 중학 수학 사이트입니다.
+틀린 답을 고르면 왜 틀렸는지 알려주는 중·고등 수학 사이트입니다. 무료이고 가입하지 않아도 됩니다. AI를 활용해 만듭니다.
+
+- 문제 풀기: https://whymath1023.github.io/
+- 자주 틀리는 이유를 설명한 블로그: https://whymath1023.github.io/blog/
+- 고등 수학 난이도별 문제: https://whymath1023.github.io/blog/high-school/
+
+## 만드는 방법
 
 - `units/`: 단원별 문제. 각 파일의 `check()`가 정답을 검산합니다.
 - `build.py`: 검산을 통과하면 `docs/`에 사이트를 만듭니다. (`python3 build.py`)

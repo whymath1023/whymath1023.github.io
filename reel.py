@@ -94,6 +94,9 @@ css=CSS[CSS.index('.mx{'):]+'''*{box-sizing:border-box}body{margin:0;width:1080p
 .st{top:1105px}.x{position:relative;display:inline-block}.x>i{position:absolute;left:-18px;top:62%;height:14px;margin-top:-7px;width:calc(100% + 36px);background:#cf1f2e;border-radius:14px;transform-origin:0 50%}
 .k{font-size:50px;line-height:1.55}.ans{font-size:118px;line-height:1.2;margin-top:22px}.circ{position:relative;display:inline-block;margin-left:62px}.circ svg{position:absolute;left:-56px;top:-20px;width:calc(100% + 112px);height:calc(100% + 40px);overflow:visible}
 .cta{top:640px;text-align:center}.cta h1{font-size:112px;line-height:1.25;margin:0;font-weight:900}.cta p{font-size:54px;line-height:1.5;margin:44px 0 0}.pill{display:inline-block;background:#cf1f2e;color:#fff;border-radius:99px;font-size:60px;font-weight:900;padding:26px 60px;margin-top:70px}.ft{top:1560px;font-size:34px;text-align:center}'''
+# 비교 실험(2027-01-02부터): 아래 번호는 첫 1.5초에 흔한 오답을 크게 보여 준 뒤 문제로 넘어간다(B). 나머지는 예전 시작(A).
+# 낮과 저녁에 고르게 섞이도록 A/B를 번갈아 놓았다. queue.json의 "open"으로 구별한다.
+OPEN_B={4,21,6,14,8,19,10,26,11,18,24};LEAD=1.5
 def body(q):
     _,intro,eqs,ask,trap,st,last,an,_,_=q
     return f'''<div class=fr1></div><div class=fr2></div>
@@ -103,15 +106,16 @@ def body(q):
 <div class="a st" id=s1 style="text-align:center"><div style="font-size:58px">이렇게 답했다면?</div><div style="font-size:170px;line-height:1.25" class=x>{M("$"+trap+"$")}<i id=sl></i></div></div>
 <div class="a st k" id=s2><div id=l1>{M(st[0])}</div><div id=l2 style="white-space:nowrap">{M(st[1])}</div><div id=l3 class=ans>{M(last)}<span class=circ>{M(an if "$" in an else "$"+an+"$")}<svg viewBox="0 0 100 100" preserveAspectRatio=none><ellipse id=el cx=50 cy=50 rx=46 ry=44 fill=none stroke="#cf1f2e" stroke-width=5 pathLength=1 stroke-dasharray="1 1"/></svg></span></div></div>
 <div class="a ft">왜 틀렸을까 수학 · AI를 활용해 만든 문제</div></div>
+<div id=op style="display:none;position:absolute;inset:0;background:#cf1f2e;color:#fff;text-align:center"><div class=a style="top:470px;font-size:84px;font-weight:900;line-height:1.3">다음 문제에서</div><div class=a style="top:640px;font-size:{300 if len(trap)<4 else 200}px;line-height:420px"><span class=x>{M("$"+trap+"$")}<i id=os style="background:#fff;height:22px;top:50%;transform-origin:50% 50%"></i></span></div><div class=a id=ow style="top:1110px;font-size:128px;font-weight:900;line-height:1.3">이 답은 함정!</div></div>
 <div id=end><div class="a cta"><h1>이런 문제<br><span class=red>더 풀고 싶다면?</span></h1><p>고등 수학 문제를 난이도별로<br>무료 · 가입 없음</p><div class=pill id=pill>프로필 링크로 오세요</div></div><div class="a ft">왜 틀렸을까 수학 · whymath1023.github.io</div></div>'''
-js='''var $=i=>document.getElementById(i);var cl=v=>Math.max(0,Math.min(1,v)),e=v=>1-(1-cl(v))**3;window.draw=t=>{
+js='''var $=i=>document.getElementById(i);var cl=v=>Math.max(0,Math.min(1,v)),e=v=>1-(1-cl(v))**3;window.opening=t=>{draw(0);$('op').style.display='';$('os').style.transform='rotate(-14deg) scaleX('+e((t-.25)/.25)+')';$('ow').style.opacity=t<.5?0:1;$('ow').style.transform='scale('+(1.25-.25*e((t-.5)/.2))+')'};window.draw=t=>{
 $('main').style.display=t<16.3?'':'none';$('end').style.display=t<16.3?'none':'';
 const left=Math.max(0,10-t),n=Math.ceil(left-1e-6);$('num').textContent=n;$('ring').style.strokeDashoffset=1-left/10;$('ring').style.visibility=left>0?'':'hidden';$('num').setAttribute('fill',n<=3?'#cf1f2e':'#17181c');
 const b=t<10?1+.10*(1-e((t%1)/.35)):1;document.querySelector('.tm svg').style.transform='scale('+b+')';
 $('hook').innerHTML=t<10?window.HK:'<span class=red>시간 끝!</span>';
 $('s0').style.display=t<10?'':'none';$('s1').style.display=t>=10&&t<12.3?'':'none';$('sl').style.transform='rotate(-14deg) scaleX('+e((t-11)/.3)+')';
 $('s2').style.display=t>=12.3?'':'none';for(const[i,a]of[['l1',12.3],['l2',13.1],['l3',14.1]]){$(i).style.opacity=cl((t-a)/.2)}$('el').style.strokeDashoffset=1-e((t-14.6)/.45);
-$('pill').style.transform='scale('+(1+.035*Math.sin(Math.max(0,t-16.8)*5))+')'}'''
+$('op').style.display='none';$('pill').style.transform='scale('+(1+.035*Math.sin(Math.max(0,t-16.8)*5))+')'}'''
 def audio():
     r=44100;a=np.zeros(int(T*r));rng=np.random.default_rng(1)
     def add(t,s,g):
@@ -133,8 +137,10 @@ def audio():
     sw=rng.normal(size=int(.2*r))*np.sin(np.linspace(0,np.pi,int(.2*r)));add(11,sw,.12)
     for q,fr in enumerate([784,988,1319]):add(14.6+q*.09,tone(fr,.8,5),.28)
     add(16.3,tone(523,.6,6)+tone(784,.6,6),.18)
-    a*=np.minimum(1,(T-np.arange(len(a))/r)/.25);a=a/np.abs(a).max()*.8
-    w=wave.open(str(TMP/'a.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((a*32767).astype('<i2').tobytes());w.close()
+    lead=np.zeros(int(LEAD*r));z=a;a=lead;add(.0,kick,.6);add(.25,sw,.35);add(.5,kick,.9);add(.5,tone(196,.7,5)+tone(185,.7,5),.4);add(1.0,kick,.5);lead=a;a=z
+    a*=np.minimum(1,(T-np.arange(len(a))/r)/.25);m=np.abs(a).max()
+    for name,v in(('a',a),('b',np.concatenate([lead,a]))):
+        w=wave.open(str(TMP/f'{name}.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((np.clip(v/m*.8,-1,1)*32767).astype('<i2').tobytes());w.close()
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H})
     load=lambda q:g.set_content(f'<!DOCTYPE html><meta charset=utf-8><style>{css}</style>{body(q)}<script>window.HK={json.dumps(HOOK[(Q.index(q)>7)*(Q.index(q)%4)],ensure_ascii=False)}</script><script>{js}</script>')
@@ -157,8 +163,8 @@ with sync_playwright() as p:
         audio();n=int(T*F);R.mkdir(exist_ok=True)
         for k in [int(x) for x in sys.argv[2:]] or range(1,len(Q)+1):
             load(Q[k-1]);fit(Q[k-1]);tmp=TMP/f'{k}.mp4'
-            x=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate {F} -c:v mjpeg -i - -i {TMP}/a.wav -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -vf scale=out_range=tv:out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -af loudnorm=I=-15:TP=-1.5 -ar 44100 -shortest -movflags +faststart {tmp}'.split(),stdin=subprocess.PIPE)
-            for i in range(n):g.evaluate(f'draw({i/F})');x.stdin.write(g.screenshot(type='jpeg',quality=92))
+            x=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate {F} -c:v mjpeg -i - -i {TMP}/{"b" if k in OPEN_B else "a"}.wav -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -vf scale=out_range=tv:out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -af loudnorm=I=-15:TP=-1.5 -ar 44100 -shortest -movflags +faststart {tmp}'.split(),stdin=subprocess.PIPE)
+            for f in [f'opening({i/F})' for i in range(int(LEAD*F))]*(k in OPEN_B)+[f'draw({i/F})' for i in range(n)]:g.evaluate(f);x.stdin.write(g.screenshot(type='jpeg',quality=92))
             x.stdin.close();assert x.wait()==0;(R/f'{k}.mp4').write_bytes(tmp.read_bytes());print('완성',k)
         C={x['n']:x['caption'] for x in json.loads((R/'queue.json').read_text(encoding='utf-8'))} if (R/'queue.json').exists() else {}  # 이미 정한 글은 그대로 둔다
-        (R/'queue.json').write_text(json.dumps([{'n':k,'video_url':f'https://whymath1023.github.io/reels/{k}.mp4','caption':C.get(k) or caption(q)} for k,q in enumerate(Q,1)],ensure_ascii=False,indent=1),encoding='utf-8')
+        (R/'queue.json').write_text(json.dumps([{'n':k,'video_url':f'https://whymath1023.github.io/reels/{k}.mp4','caption':C.get(k) or caption(q),'open':'B' if k in OPEN_B else 'A'} for k,q in enumerate(Q,1)],ensure_ascii=False,indent=1),encoding='utf-8')

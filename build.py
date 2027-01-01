@@ -1,5 +1,5 @@
 """units/*.py -> docs/ (GitHub Pages). 정답 검산이 하나라도 실패하면 아무것도 쓰지 않는다."""
-import re,sys,html,importlib,pathlib,datetime
+import json,re,sys,html,importlib,pathlib,datetime
 ROOT=pathlib.Path(__file__).parent;OUT=ROOT/'docs'
 BASE='https://whymath1023.github.io/'
 INDEXNOW='22e7cab15271931ea752d19047aaffeb' # 검색엔진에 새 글을 알릴 때 쓰는 공개 확인용 값. 비밀이 아니다.
@@ -28,7 +28,7 @@ def math(s):
         c=s[i]
         if s.startswith(('r{','f{','d{'),i):
             a,i=grp(i+1)
-            if c=='r': out.append(f'<span class="rt" role="img" aria-label="루트 {html.escape(re.sub(r"[{}]"," ",a))}">{SV}<span class="rb">{math(a)}</span></span>')
+            if c=='r': out.append(f'<span class="rt" role="img" aria-label="루트 {html.escape(re.sub(r"[{}]"," ",a))}">{SV}<span class="sr">√</span><span class="rb">{math(a)}</span></span>')
             elif c=='d': out.append(f'<span class="dt">{a}</span>')
             else: b,i=grp(i);out.append(f'<span class="fr"><span>{math(a)}</span><span>{math(b)}</span></span>')
             prev='v';continue
@@ -55,19 +55,25 @@ def M(t):
     assert t.count('$')%2==0,t
     return re.sub(r'\$(.+?)\$',lambda m:f'<span class="mx">{math(m[1])}</span>',t)
 plain=lambda t:re.sub(r'<[^>]+>','',t).replace('$','')
-def page(path,title,desc,body,depth):
+def ld(**k): return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org',**k},ensure_ascii=False).replace('</','<\\/')+'</script>'
+SITE={'@type':'Organization','name':'왜 틀렸을까 수학','url':BASE}
+def page(path,title,desc,body,depth,day=None,h1=None,extra=''):
+    """day가 있으면 블로그 글로 보고 제목과 날짜를 검색엔진용 정보로도 넣는다."""
+    if day: extra+=f'<meta property="article:published_time" content="{day}">'+ld(**{'@type':'BlogPosting','headline':h1,'description':desc,'datePublished':str(day),'inLanguage':'ko','image':BASE+'blog/og.png','mainEntityOfPage':BASE+path,'author':SITE,'publisher':SITE,'isAccessibleForFree':True})
     up='../'*depth
     return f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="AmO_fB2Vdtj6MsqUxRJvRIEspNm5RPhr2lLK418Mt1Q">
 <meta name="google-site-verification" content="h-6Idn_4oPC2HS6bXIvs9THONOThYiX6Czvnk90rQpY">
 <meta name="naver-site-verification" content="fe33139ffab2b71b2fc44eff137e6f742bb3c2b1">
-<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}blog/og.png">
-<link rel="alternate" type="application/rss+xml" title="왜 틀렸을까 수학 블로그" href="{BASE}blog/rss.xml"><link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css"></head><body>
+<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:site_name" content="왜 틀렸을까 수학"><meta property="og:type" content="{'article' if day else 'website'}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}blog/og.png">
+<link rel="alternate" type="application/rss+xml" title="왜 틀렸을까 수학 블로그" href="{BASE}blog/rss.xml"><link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css">{extra}</head><body>
 <nav><a href="{up or './'}"><b>왜 틀렸을까 수학</b></a><span><a href="{up}blog/">블로그</a><a href="{up}about/">소개</a></span></nav>
 {body}
 <footer>AI를 활용해 만든 학습 자료예요. 정답은 프로그램으로 검산해요. <a href="{up}about/">잘못된 곳 알리기</a></footer></body></html>
 '''
+def reads(u):
+    return '<section><h2>헷갈리는 점 읽기</h2><ul class="pl">'+''.join(f'<li><a href="../blog/{b[0]}/">{b[1]}</a></li>' for b in u.BLOG)+'</ul></section>' if hasattr(u,'BLOG') else ''
 def unit(u):
     qs=''
     for n,(t,q,ch,s,k) in enumerate(u.Q,1):
@@ -78,7 +84,7 @@ def unit(u):
     body=f'''<header class="top"><p>중{u.G} 수학</p><h1>{u.NAME}</h1><p>{u.DESC}. 답을 고르면 바로 채점하고, 틀린 답마다 이유를 알려줘요.</p></header>
 <main><h2>이 단원에서 자주 하는 실수</h2><ul class="mis">{''.join(f'<li>{M(x)}</li>' for x in u.MISTAKES)}</ul>
 <h2>문제 {len(u.Q)}개</h2>{qs}
-<section class="res"><h2>내 결과</h2><p class="sc"><span id="sc">0</span> / {len(u.Q)}</p><div id="weak" aria-live="polite">문제를 풀면 다시 볼 유형이 여기에 모여요.</div><button type="button" id="again">처음부터 다시 풀기</button> <a class="btn" href="../">다른 단원 보기</a></section></main><script src="../quiz.js"></script>'''
+<section class="res"><h2>내 결과</h2><p class="sc"><span id="sc">0</span> / {len(u.Q)}</p><div id="weak" aria-live="polite">문제를 풀면 다시 볼 유형이 여기에 모여요.</div><button type="button" id="again">처음부터 다시 풀기</button> <a class="btn" href="../">다른 단원 보기</a></section>{reads(u)}</main><script src="../quiz.js"></script>'''
     return page(f'{u.SLUG}/',f'중{u.G} {u.NAME} 문제와 틀리는 이유 | 왜 틀렸을까 수학',f'중{u.G} 수학 {u.NAME} 문제 {len(u.Q)}개를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. {u.DESC}.',body,1)
 def high(u):
     qs=''
@@ -86,7 +92,7 @@ def high(u):
         box=f'<form class="ans" data-v="{v}"><label for="h{n}">답</label><input id="h{n}" inputmode="text" autocomplete="off"><button>채점</button></form><p class="r" role="status"></p>' if v is not None else '<p class="t">논술형이에요. 종이에 끝까지 써 본 뒤 풀이를 확인하세요.</p>'
         qs+=f'''<section class="q h" id="q{n}"><b class="n">{n}</b><div><h3><span class="lv lv{'하중상도'.index(lv[0])}">{lv}</span> {t}</h3><div class="m">{M(q)}</div>{box}<details><summary>답과 풀이</summary><p><b>답</b> {M(a)}</p><div>{M(s)}</div></details></div></section>
 '''
-    body=f'''<header class="top"><p>{u.KIND} {getattr(u,'SUBJ','수학')}</p><h1>{u.NAME}</h1><p>{u.DESC}</p></header><main><p class="key"><b>하</b> 쉬운 3점 · <b>중</b> 어려운 3점~쉬운 4점 · <b>상</b> 어려운 4점 · <b>도전</b> 최고난도와 논술. 난이도는 추정이에요.</p>{qs}<a class="btn" href="../">다른 단원 보기</a></main><script src="../high.js"></script>'''
+    body=f'''<header class="top"><p>{u.KIND} {getattr(u,'SUBJ','수학')}</p><h1>{u.NAME}</h1><p>{u.DESC}</p></header><main><p class="key"><b>하</b> 쉬운 3점 · <b>중</b> 어려운 3점~쉬운 4점 · <b>상</b> 어려운 4점 · <b>도전</b> 최고난도와 논술. 난이도는 추정이에요.</p>{qs}<a class="btn" href="../">다른 단원 보기</a>{reads(u)}</main><script src="../high.js"></script>'''
     return page(f'{u.SLUG}/',f'{u.KIND} {u.NAME} 문제'+(f' ({u.SUBJ})' if hasattr(u,'SUBJ') else '')+' | 왜 틀렸을까 수학',f'{u.KIND} 수학 {u.NAME}. {u.DESC}. 답을 넣으면 바로 채점하고 짧은 풀이를 볼 수 있습니다.',body,1)
 def posts(us):
     """단원 파일의 BLOG를 글로 만든다. 최근 단원이 앞에 온다."""
@@ -108,7 +114,7 @@ def highpost(p,P):
     rest=''.join(f'<li><a href="../../{u.SLUG}/#q{n}">{q[1]}</a> ({q[0]})</li>' for n,q in enumerate(u.Q,1) if n not in on)
     more=''.join(f'<li><a href="../{x[2]}/">{x[3]}</a></li>' for x in P if not hasattr(x[0],'G') and x is not p)
     body=f'<main class="art"><p class="t">{u.KIND} 수학 · {u.NAME} · <time datetime="{day}">{day.year}년 {day.month}월 {day.day}일</time></p><h1>{title}</h1><p>{M(intro)}</p>{b}<h2>나머지 문제도 풀어보기</h2><p>같은 묶음의 다른 문제예요. 답을 넣으면 바로 채점하고 짧은 풀이를 볼 수 있어요. 무료이고 가입하지 않아도 돼요.</p><ul>{rest}</ul><p><a class="btn" href="../../{u.SLUG}/">{u.NAME} 풀러 가기</a></p><h2>이어서 읽기</h2><ul><li><a href="../high-school/">고등 수학 문제 전체 보기</a></li>{more}</ul></main>'
-    return page(f'blog/{slug}/',f'{title} | {u.KIND} 수학',f'{u.KIND} {u.NAME}. '+text(intro),body,2)
+    return page(f'blog/{slug}/',f'{title} | {u.KIND} 수학',f'{u.KIND} {u.NAME}. '+text(intro),body,2,day,title)
 def highad(hs,P):
     """고등 문제 소개 글. 단원이 늘면 개수와 목록이 저절로 바뀐다."""
     Q=[q for u in hs for q in u.Q];n=len(Q)
@@ -129,7 +135,7 @@ def post(p,P,hs):
         b+=f'<p><b>정답</b> {next(M(c) for c,w in ch if w is None)}</p><p><b>풀이</b> {M(s)}</p><p><b>기억할 것</b> {M(k)}</p>'
     more=''.join(f'<li><a href="../{x[2]}/">{x[3]}</a></li>' for x in P if x[0] is u and x is not p)
     body=f'<main class="art"><p class="t">중{u.G} 수학 · {u.NAME} · <time datetime="{day}">{day.year}년 {day.month}월 {day.day}일</time></p><h1>{title}</h1><p>{M(intro)}</p>{b}<h2>직접 풀어보기</h2><p>같은 단원 문제 {len(u.Q)}개를 풀면 바로 채점하고, 틀린 답마다 이유를 알려줘요. 무료이고 가입하지 않아도 돼요.</p><p><a class="btn" href="../../{u.SLUG}/">{u.NAME} 문제 풀기</a></p><h2>이어서 읽기</h2><ul>{more}</ul>{ad(hs) if hs else ""}</main>'
-    return page(f'blog/{slug}/',f'{title} | 중{u.G} 수학',f'중{u.G} {u.NAME}. '+text(intro),body,2)
+    return page(f'blog/{slug}/',f'{title} | 중{u.G} 수학',f'중{u.G} {u.NAME}. '+text(intro),body,2,day,title)
 def text(t):
     """검색 결과와 RSS에 쓸 글. 수식을 √9, 2³ 같은 일반 글자로 바꾼다."""
     t=t.replace('$','');t=re.sub(r'\^(?:\{(\d+)\}|(\d))',lambda m:(m[1] or m[2]).translate(str.maketrans('0123456789','⁰¹²³⁴⁵⁶⁷⁸⁹')),t)
@@ -155,7 +161,7 @@ a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;t
 .fb p{margin:12px 0 0}.r{font-weight:900;font-size:20px}.w{border:1.5px solid var(--red);padding:13px 15px}.w b{color:var(--red)}.art{max-width:680px}.art h1{font-size:clamp(28px,7vw,38px);margin:24px 0 8px}.art .m{margin:12px 0}.art .c{padding-left:1.2em}.art .w{padding:13px 15px;margin:10px 0}details{margin-top:12px}summary{cursor:pointer;padding:8px 0}
 .res{background:var(--dark);color:#fff;padding:26px 24px 30px;margin-top:20px}.res h2{margin:0}.sc{font-size:56px;font-weight:900;margin:0;line-height:1.3}.res button,.btn{display:inline-block;background:var(--btn);color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:700;text-decoration:none;margin-top:16px}.res a.l{color:#fff}
 .pl{list-style:none;padding:0;margin:0 0 30px}.pl a{display:block;padding:12px 0;font-weight:700}.sj{font-size:20px;font-weight:900;margin:0 0 10px}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}.gr ul{list-style:none;padding:0;margin:0}.gr li,.pl li{border-top:1px solid var(--line)}.gr li>*{display:block;padding:12px 0}.gr li a{font-weight:700}.gr span{opacity:.75}
-footer{padding:24px 18px 40px;font-size:14px}
+footer{padding:24px 18px 40px;font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mx{font-family:"Times New Roman",Georgia,serif;font-size:1.12em}.o{margin:0 .22em}.mx sup{font-size:.68em;line-height:0;margin-left:.05em}.rt{display:inline-block;position:relative;padding-left:.62em;white-space:nowrap;margin:0 .1em;line-height:1.2}.rt>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}.rt path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.rb{display:inline-block;border-top:1.5px solid;padding:.08em .12em 0 .08em}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span+span{border-top:1.5px solid;padding-top:.08em}.dt{position:relative;display:inline-block}.dt:before{content:"";position:absolute;left:50%;top:.12em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:currentColor}.mx sub{font-size:.68em;line-height:0}.lv{border:1.5px solid;border-radius:0;padding:1px 8px;font-weight:700}.lv2{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lv3{background:var(--btn);color:#fff;border-color:var(--btn)}.ans{display:flex;gap:10px;align-items:center;margin-top:18px}.ans input{font:inherit;width:120px;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:0;background:none;color:inherit}.h .r{margin:10px 0 0;min-height:1.6em}.t{font-size:15px}.key{font-size:15px;margin:24px 0}.box{display:block;border:1px solid var(--line);padding:12px;margin-top:10px;line-height:2.4}
 .ex{border:1.5px solid var(--ink);outline:1px solid var(--line);outline-offset:-7px;padding:20px 22px;margin-top:26px!important}.ex p{margin:0}.my{display:flex;align-items:center;gap:16px;font-size:26px;margin-block:10px!important}.my small{font-size:15px}.x{position:relative;padding:0 6px}.x:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;background:var(--red);border-radius:4px;transform:rotate(-14deg)}.note{color:var(--red);font-weight:700}
@@ -199,11 +205,13 @@ def main():
     home=f'''<header class="top"><h1>왜 틀렸을까?</h1><p>틀린 답을 고르면 왜 틀렸는지 알려주는 중·고등 수학 문제예요. 무료이고, 가입하지 않아도 돼요.</p>{ex}<p><a class="btn" href="#units">문제 고르기</a></p></header>
 <main id="units"><h2>중학교</h2><div class="us">{''.join(card(u,f'중{g}') for g,u in ms)}</div>{wait([(f'중{g}',[n for n in ns if n not in done]) for g,ns in PLAN.items()])}
 <h2>고등학교</h2><div class="us">{''.join(card(u,u.KIND+(' · '+u.SUBJ if hasattr(u,'SUBJ') else '')) for u in hl)}</div>{wait([(b,[n for n in ns if (b,n) not in hd]) for b,ns in HPLAN.items()])}
-<h2>자주 틀리는 이유 읽기</h2><ul class="pl">{''.join(f'<li><a href="blog/{p[2]}/">{p[3]}</a></li>' for p in P[:3])}</ul><p><a href="blog/">블로그 글 모두 보기</a></p></main>'''
-    F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중·고등 수학 문제','중학교와 고등학교 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',home,0)
+<h2>자주 틀리는 이유 읽기</h2><ul class="pl">{''.join(f'<li><a href="blog/{p[2]}/">{p[3]}</a></li>' for p in [next(p for p in P if p[0] is u) for u in us+hs if any(p[0] is u for p in P)])}</ul><p><a href="blog/">블로그 글 모두 보기</a></p></main>'''
+    F['index.html']=page('','왜 틀렸을까 수학 | 틀린 이유를 알려주는 중·고등 수학 문제','중학교와 고등학교 수학 문제를 무료로 풀어보세요. 틀린 답을 고르면 왜 틀렸는지 바로 알려줍니다. 가입하지 않아도 됩니다.',home,0,extra=ld(**{'@type':'WebSite','name':'왜 틀렸을까 수학','url':BASE,'inLanguage':'ko'}))
     F['about/index.html']=page('about/','소개 | 왜 틀렸을까 수학','왜 틀렸을까 수학 사이트 소개와 오류 신고, 개인정보 안내','''<main><h1>소개</h1><p>해설을 읽어도 같은 문제를 또 틀릴 때가 있어요. 그래서 답마다 ‘왜 틀렸을까?’를 따로 적었어요.</p><h2>어떻게 만드나요</h2><p>AI를 활용해 문제와 해설을 만들고, 정답은 프로그램으로 검산해요. 그래도 설명이 틀리거나 어색할 수 있어요.</p><h2>잘못된 곳을 발견했다면</h2><p><a href="https://github.com/whymath1023/whymath1023.github.io/issues">GitHub 이슈</a>에 단원과 문제 번호를 남겨주세요. 글은 누구나 볼 수 있으니 이름이나 연락처는 적지 마세요.</p><h2>개인정보</h2><p>이름, 연락처, 문제를 푼 기록을 모으지 않아요. 점수는 화면에만 보이고 페이지를 닫으면 사라져요. 글꼴은 Google Fonts에서 불러와요.</p></main>''',1)
+    EDIT=datetime.date(2027,1,1) # 모든 글과 단원의 틀을 마지막으로 크게 고친 날
+    up=lambda u:max(EDIT,datetime.date.fromisoformat(getattr(u,'BLOG_DATE','2026-12-28')));new=max(map(up,us+hs))
     F.update({INDEXNOW+'.txt':INDEXNOW,'style.css':CSS,'quiz.js':JS,'high.js':HJS,'.nojekyll':'','robots.txt':f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n','icon.svg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#cf1f2e"/><path d="M6 17l4-2 5 10L21 7h6" fill="none" stroke="#fff" stroke-width="3"/></svg>\n',
-     'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in ['','about/','blog/']+[u.SLUG+'/' for u in us+hs]+[f'blog/{p[2]}/' for p in P]+['blog/high-school/']*bool(hs))+'</urlset>\n'})
+     'sitemap.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc>'+(f'<lastmod>{d}</lastmod>' if d else '')+'</url>' for p,d in [('',new),('about/',None),('blog/',new)]+[(u.SLUG+'/',up(u)) for u in us+hs]+[(f'blog/{p[2]}/',up(p[0])) for p in P]+[('blog/high-school/',new)]*bool(hs))+'</urlset>\n'})
     for p,t in F.items(): (OUT/p).parent.mkdir(parents=True,exist_ok=True);(OUT/p).write_text(t,encoding='utf-8')
     (OUT/'blog/og.png').write_bytes((ROOT/'blog/og.png').read_bytes())
     (OUT/'reels').mkdir(exist_ok=True)
