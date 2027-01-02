@@ -83,7 +83,7 @@ for n,q in enumerate(Q,1):assert q[0](),('검산 실패',n)
 caption=lambda q:f"""{q[8]}
 10초 안에 풀었으면 댓글에 답 남기기!
 
-고등 수학 문제 더 풀기 → 프로필 링크 (무료, 가입 없음)
+{f'{Q.index(q)+1}번 풀이 보기 → 프로필 링크 (무료, 가입 없음)' if Q.index(q)+1>=NEWCTA else '고등 수학 문제 더 풀기 → 프로필 링크 (무료, 가입 없음)'}
 AI를 활용해 만든 문제예요.
 
 #수학 #수능수학 #모의고사 {q[9]}"""
@@ -94,20 +94,54 @@ css=CSS[CSS.index('.mx{'):]+'''*{box-sizing:border-box}body{margin:0;width:1080p
 .st{top:1105px}.x{position:relative;display:inline-block}.x>i{position:absolute;left:-18px;top:62%;height:14px;margin-top:-7px;width:calc(100% + 36px);background:#cf1f2e;border-radius:14px;transform-origin:0 50%}
 .k{font-size:50px;line-height:1.55}.ans{font-size:118px;line-height:1.2;margin-top:22px}.circ{position:relative;display:inline-block;margin-left:62px}.circ svg{position:absolute;left:-56px;top:-20px;width:calc(100% + 112px);height:calc(100% + 40px);overflow:visible}
 .cta{top:640px;text-align:center}.cta h1{font-size:112px;line-height:1.25;margin:0;font-weight:900}.cta p{font-size:54px;line-height:1.5;margin:44px 0 0}.pill{display:inline-block;background:#cf1f2e;color:#fff;border-radius:99px;font-size:60px;font-weight:900;padding:26px 60px;margin-top:70px}.ft{top:1560px;font-size:34px;text-align:center}'''
+# 사이트의 릴스 풀이 페이지(/reels/)에 싣는 글. 번호: (그 오답이 나온 이유, 풀이)
+SOL={1:('$f(1)=1$, $f(2)=4$, $f(3)=9$, $f(4)=16$만 보고 $f(x)=x^2$이라고 생각했다. $f(x)$는 사차함수이다.','$f(x)−x^2$은 최고차항의 계수가 1인 사차식이고 $x=1, 2, 3, 4$에서 0이다. 그래서 $f(x)=(x−1)(x−2)(x−3)(x−4)+x^2$이고, $f(5)=4×3×2×1+25=49$이다.'),
+2:('익숙한 $2^a=5^b=10$으로 착각했다. 그때의 값이 1이다.','$a=log_2 100$이므로 $f{1}{a}=log_{100} 2$이고, 같은 방법으로 $f{1}{b}=log_{100} 5$이다. 더하면 $log_{100} 10=f{1}{2}$이다.'),
+3:('$a_n=S_n−S_{n−1}=2^{n−1}$에 $n=1$을 넣어 $a_1=1$로 계산했다. 이 식은 $n≥2$일 때만 쓸 수 있다.','$a_1=S_1=3$이고 $a_5=S_5−S_4=33−17=16$이다. 따라서 $3+16=19$이다.'),
+4:('양변을 sin $x$로 나눠서 sin $x=0$인 해를 잃어버렸다.','옮겨서 묶으면 sin $x$(tan $x−1$) $=0$이다. sin $x=0$에서 $x=0$, $π$이고, tan $x=1$에서 $x=f{π}{4}$, $f{5π}{4}$이다. 네 값에서 모두 tan $x$가 정의되므로 해는 4개이다.'),
+5:('음수인 인수가 몇 개인지 놓쳤다. 3개이므로 곱은 음수이다.',"곱을 미분한 뒤 $x=4$를 넣으면 $x−4$를 미분한 항만 남는다. $f'(4)=3×2×1×(−1)×(−2)×(−3)=−36$이다."),
+6:('$|x|$까지 0이 되어 사라진다고 생각했다. $|x|$의 그래프는 원점이 아니라 $y$축에 대하여 대칭이다.','$x^7$과 $−5x^3$의 그래프는 원점에 대하여 대칭이므로 $−2$부터 2까지의 정적분이 0이다. 남은 $|x|+1$은 $y$축에 대하여 대칭이므로 $2$'+INT(0,2)+'$(x+1)dx=2×(2+2)=8$이다.'),
+7:('0인 문자를 하나 고르고 나머지 둘의 합을 7로 맞추면 $3×8=24$이다. 이때 0이 두 개인 순서쌍 3개를 두 번 세었다.','$a+b+c=7$인 순서쌍은 모두 36개이고, 셋 다 1 이상인 순서쌍은 15개이다. 적어도 하나가 0인 순서쌍은 $36−15=21$개이다.'),
+8:('3의 세제곱 27에서 멈췄다. 세제곱을 전개하면 가운데에 항이 더 있다.','두 수 $2^x$, $2^{−x}$의 곱은 1이고 합은 3이다. 합을 세제곱하면 $27=8^x+8^{−x}+3×1×3$이므로 $8^x+8^{−x}=18$이다.'),
+9:('$log_2 x^2$을 $2log_2 x$로 바꿔서 $x=4$만 구했다. 이렇게 바꾸는 것은 $x>0$일 때만 된다.','$x^2=2^4=16$이므로 $x=4$ 또는 $x=−4$이다. 두 값 모두 진수 $x^2$을 양수로 만든다. 곱은 $−16$이다.'),
+10:('진수 조건을 쓰지 않고 9 이하의 자연수를 세었다. $x=1$이면 진수가 0이다.','진수 조건에서 $x>1$이다. 밑 2가 1보다 크므로 $x−1≤8$에서 $x≤9$이다. $1<x≤9$인 정수는 8개이다.'),
+11:('2, 4, 6, …을 10번 더했다. $a_1$에서 $a_{10}$까지는 9번만 더한다.','$a_{10}=a_1+2(1+2+…+9)=1+2×45=91$이다.'),
+12:('$a_5$를 제곱하면 16이라는 것만 보고 ±를 붙였다. $a_3$과 $a_5$는 부호가 같다.','공비를 $r$라 하면 $a_7÷a_3$은 공비의 네제곱이고 그 값은 4이다. 공비가 실수이므로 공비의 제곱은 2이다. 따라서 $a_5=2×2=4$이다.'),
+13:('꼭짓점에서의 값 5를 답했다. 꼭짓점은 sin $x=2$일 때인데, sin $x$는 2가 될 수 없다.','sin $x=t$라 하면 $−1≤t≤1$이고 $y=1−t^2+4t=−(t−2)^2+5$이다. 이 범위에서는 $t$가 커질수록 $y$도 커지므로 $t=1$일 때 최댓값 4이다.'),
+14:('절댓값을 생각하지 않고 sin 2$x$의 주기를 답했다.','sin 2$x$의 주기는 $2π÷2=π$이다. 절댓값을 씌우면 음수인 부분이 위로 접혀서, 같은 모양이 그 절반인 $f{π}{2}$마다 반복된다.'),
+15:('$x→∞$일 때처럼 계산해서 부호를 놓쳤다.','$x=−t$라 하면 $t→∞$이고 식은 $r{t^2−4t}−t=f{−4t}{r{t^2−4t}+t}$이다. 분자와 분모를 $t$로 나누면 분자는 $−4$, 분모는 2에 가까워지므로 극한값은 $−2$이다.'),
+16:('끝값 $k=−2$, $k=2$까지 세었다. 그때는 서로 다른 실근이 2개뿐이다.','$y=x^3−3x$는 $x=−1$에서 극댓값 2, $x=1$에서 극솟값 $−2$를 갖는다. 직선 $y=−k$와 세 점에서 만나려면 $−2<k<2$이므로 $k=−1, 0, 1$로 3개이다.'),
+17:("$f'(0)=0$이므로 $x=0$에서도 극값을 갖는다고 생각했다.","$f'(x)=4x^3−12x^2=4x^2(x−3)$이다. $x=0$의 앞뒤에서는 $f'(x)$가 계속 음수라서 극값이 아니다. 부호가 바뀌는 곳은 $x=3$뿐이므로 1개이다."),
+18:("$a^2−9<0$으로 풀어서 끝값을 뺐다. 한 점에서만 $f'(x)=0$이면 여전히 증가하는 함수이다.","$f'(x)=3x^2+2ax+3≥0$이 모든 실수에서 성립하려면 $a^2−9≤0$이어야 한다. $−3≤a≤3$인 정수는 7개이다."),
+19:('절댓값 없이 적분했다. 그러면 음수인 부분과 양수인 부분이 서로 지워진다.','$0≤x≤2$에서는 $|x^2−2x|=2x−x^2$이고 정적분은 $f{4}{3}$이다. $2≤x≤3$에서는 $x^2−2x$이고 정적분은 $f{4}{3}$이다. 더하면 $f{8}{3}$이다.'),
+20:('$2x$만 적분해서 4라고 답했다. $f(x)$ 안에 있는 상수도 함께 적분해야 한다.','정적분의 값을 $c$라 하면 $f(x)=2x+c$이다. 이것을 0부터 2까지 적분하면 $4+2c$이므로 $c=4+2c$, $c=−4$이다. $f(0)=c=−4$이다.'),
+21:('5 이하만 나오는 경우를 모두 세었다. 여기에는 5가 한 번도 안 나온 경우도 들어 있다.','셋 다 5 이하인 경우는 $5^3=125$가지, 셋 다 4 이하인 경우는 $4^3=64$가지이다. 최댓값이 5인 경우는 $125−64=61$가지이므로 확률은 $f{61}{216}$이다.'),
+22:('$a$끼리 이웃하는 경우의 수를 답했다. 문제는 이웃하지 않는 경우를 물었다.','전체는 $5!÷(2!×2!)=30$가지이다. $a$ 두 개를 한 묶음으로 보면 이웃하는 경우는 $4!÷2!=12$가지이다. 따라서 $30−12=18$가지이다.'),
+23:('두 확률을 그냥 더했다. 그것은 두 사건이 동시에 일어날 수 없을 때(배반)만 맞다.','독립이므로 $P(A∩B)=f{1}{2}×f{1}{3}=f{1}{6}$이다. $P(A∪B)=f{1}{2}+f{1}{3}−f{1}{6}=f{2}{3}$이다.'),
+24:('이항계수의 합 $2^6=64$를 답했다. 여기서는 2와 $−1$도 계수에 곱해진다.','$x=1$을 넣으면 모든 계수의 합이 된다. $(2×1−1)^6=1$이다.'),
+25:('$ω^3=1$만 떠올리고 $ω^{100}$과 $ω^{50}$을 모두 1로 보았다.','$x^3−1=(x−1)(x^2+x+1)$이므로 $ω^3=1$이다. $100=3×33+1$, $50=3×16+2$이므로 $ω^{100}=ω$, $ω^{50}=ω^2$이다. $ω^2+ω+1=0$에서 합은 $−1$이다.'),
+26:('양 끝 $x=1$, $x=4$만 찾았다. 그 사이의 값도 모두 해이다.','왼쪽은 수직선에서 $x$와 1, $x$와 4 사이의 거리를 더한 값이다. $x$가 1과 4 사이에 있으면 합이 항상 3이고, 밖에 있으면 3보다 크다. 정수는 1, 2, 3, 4로 4개이다.'),
+27:('길이 5부터 15까지 11개에 모두 점을 2개씩 세었다. 가장 짧을 때와 가장 길 때는 점이 하나뿐이다.','원의 중심에서 $A$까지의 거리는 10, 반지름은 5이므로 $5≤PA≤15$이다. 길이가 5, 15인 점은 1개씩, 6부터 14까지는 2개씩이므로 $2+9×2=20$개이다.'),
+28:('마지막의 $r{100}=10$만 보고 맨 앞의 $r{1}$을 빼지 않았다.','$f{1}{r{k}+r{k+1}}=r{k+1}−r{k}$이다. 차례로 더하면 가운데가 모두 지워지고 $r{100}−r{1}=9$가 남는다.')}
+assert set(SOL)==set(range(1,len(Q)+1)),'SOL에 풀이가 빠진 번호가 있음'
+R.mkdir(exist_ok=True)
+(R/'solutions.json').write_text(json.dumps([{'n':n,'subj':'공통수학1' if n==1 else q[9].split()[0][1:],'tag':'인수정리' if n==1 else q[9].split()[1][1:],'q':f'<p>{M(q[1])}</p><p class="m">'+'<br>'.join(M(e) for e in q[2])+f'</p><p class="m">{M(q[3])} <b>?</b></p>','trap':M(f'${q[4]}$'),'ans':M(q[7] if '$' in q[7] else f'${q[7]}$'),'why':M(SOL[n][0]),'sol':M(SOL[n][1])} for n,q in enumerate(Q,1)],ensure_ascii=False,indent=1),encoding='utf-8')
+if sys.argv[1:]==['p']: sys.exit('풀이 페이지 자료만 만들었음. 이제 python3 build.py')
+NEWCTA=29 # 이 번호부터는 영상에서 정답만 보여 주고 풀이는 사이트(/reels/)로 안내한다
 # 비교 실험(2027-01-02부터): 아래 번호는 첫 1.5초에 흔한 오답을 크게 보여 준 뒤 문제로 넘어간다(B). 나머지는 예전 시작(A).
 # 낮과 저녁에 고르게 섞이도록 A/B를 번갈아 놓았다. queue.json의 "open"으로 구별한다.
 OPEN_B={4,21,6,14,8,19,10,26,11,18,24};LEAD=1.5
 def body(q):
-    _,intro,eqs,ask,trap,st,last,an,_,_=q
+    _,intro,eqs,ask,trap,st,last,an,_,_=q;no=Q.index(q)+1;c=no>=NEWCTA
     return f'''<div class=fr1></div><div class=fr2></div>
 <div id=main><div class="a hook" id=hook></div><div class="a tm"><svg viewBox="0 0 100 100"><circle cx=50 cy=50 r=43 fill=none stroke="#e3e4e8" stroke-width=9 /><circle id=ring cx=50 cy=50 r=43 fill=none stroke="#cf1f2e" stroke-width=9 pathLength=1 stroke-dasharray="1 1" transform="rotate(-90 50 50)"/><text id=num x=50 y=65 text-anchor=middle font-size=42 font-weight=900 font-family="Noto Sans CJK KR"></text></svg></div>
 <div class="a pr">{M(intro)}<div class=big>{"<br>".join(M(e) for e in eqs)}</div><div class="big">{M(ask)} <b class=red>?</b></div></div>
 <div class="a st" id=s0 style="font-size:58px;text-align:center;top:1190px"><b>펜 없이 도전!</b><br><span style="font-size:46px">답은 댓글로</span></div>
 <div class="a st" id=s1 style="text-align:center"><div style="font-size:58px">이렇게 답했다면?</div><div style="font-size:170px;line-height:1.25" class=x>{M("$"+trap+"$")}<i id=sl></i></div></div>
-<div class="a st k" id=s2><div id=l1>{M(st[0])}</div><div id=l2 style="white-space:nowrap">{M(st[1])}</div><div id=l3 class=ans>{M(last)}<span class=circ>{M(an if "$" in an else "$"+an+"$")}<svg viewBox="0 0 100 100" preserveAspectRatio=none><ellipse id=el cx=50 cy=50 rx=46 ry=44 fill=none stroke="#cf1f2e" stroke-width=5 pathLength=1 stroke-dasharray="1 1"/></svg></span></div></div>
-<div class="a ft">왜 틀렸을까 수학 · AI를 활용해 만든 문제</div></div>
+<div class="a st k" id=s2><div id=l1>{"왜 그럴까?" if c else M(st[0])}</div><div id=l2 style="white-space:nowrap">{f'풀이는 <b class=red>프로필 링크 → {no}번</b>' if c else M(st[1])}</div><div id=l3 class=ans>{"정답" if c else M(last)}<span class=circ>{M(an if "$" in an else "$"+an+"$")}<svg viewBox="0 0 100 100" preserveAspectRatio=none><ellipse id=el cx=50 cy=50 rx=46 ry=44 fill=none stroke="#cf1f2e" stroke-width=5 pathLength=1 stroke-dasharray="1 1"/></svg></span></div></div>
+<div class="a ft">왜 틀렸을까 수학{f" {no}번" if c else ""} · AI를 활용해 만든 문제</div></div>
 <div id=op style="display:none;position:absolute;inset:0;background:#cf1f2e;color:#fff;text-align:center"><div class=a style="top:470px;font-size:84px;font-weight:900;line-height:1.3">다음 문제에서</div><div class=a style="top:640px;font-size:{300 if len(trap)<4 else 200}px;line-height:420px"><span class=x>{M("$"+trap+"$")}<i id=os style="background:#fff;height:22px;top:50%;transform-origin:50% 50%"></i></span></div><div class=a id=ow style="top:1110px;font-size:128px;font-weight:900;line-height:1.3">이 답은 함정!</div></div>
-<div id=end><div class="a cta"><h1>이런 문제<br><span class=red>더 풀고 싶다면?</span></h1><p>고등 수학 문제를 난이도별로<br>무료 · 가입 없음</p><div class=pill id=pill>프로필 링크로 오세요</div></div><div class="a ft">왜 틀렸을까 수학 · whymath1023.github.io</div></div>'''
+<div id=end><div class="a cta">{f'<h1><span class=red>{no}번</span> 풀이가<br>궁금하다면?</h1><p>왜 틀렸는지까지 알려드려요<br>무료 · 가입 없음</p>' if c else '<h1>이런 문제<br><span class=red>더 풀고 싶다면?</span></h1><p>고등 수학 문제를 난이도별로<br>무료 · 가입 없음</p>'}<div class=pill id=pill>프로필 링크로 오세요</div></div><div class="a ft">왜 틀렸을까 수학 · whymath1023.github.io</div></div>'''
 js='''var $=i=>document.getElementById(i);var cl=v=>Math.max(0,Math.min(1,v)),e=v=>1-(1-cl(v))**3;window.opening=t=>{draw(0);$('op').style.display='';$('os').style.transform='rotate(-14deg) scaleX('+e((t-.25)/.25)+')';$('ow').style.opacity=t<.5?0:1;$('ow').style.transform='scale('+(1.25-.25*e((t-.5)/.2))+')'};window.draw=t=>{
 $('main').style.display=t<16.3?'':'none';$('end').style.display=t<16.3?'none':'';
 const left=Math.max(0,10-t),n=Math.ceil(left-1e-6);$('num').textContent=n;$('ring').style.strokeDashoffset=1-left/10;$('ring').style.visibility=left>0?'':'hidden';$('num').setAttribute('fill',n<=3?'#cf1f2e':'#17181c');

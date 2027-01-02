@@ -1,0 +1,282 @@
+[
+ {
+  "n": 1,
+  "subj": "공통수학1",
+  "tag": "인수정리",
+  "q": "<p>최고차항의 계수가 1인 사차함수 <span class=\"mx\"><i>f</i>(<i>x</i>)</span></p><p class=\"m\"><span class=\"mx\"><i>f</i>(1)<span class=\"o\">=</span>1</span>, <span class=\"mx\"><i>f</i>(2)<span class=\"o\">=</span>4</span><br><span class=\"mx\"><i>f</i>(3)<span class=\"o\">=</span>9</span>, <span class=\"mx\"><i>f</i>(4)<span class=\"o\">=</span>16</span></p><p class=\"m\"><span class=\"mx\"><i>f</i>(5)<span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">25</span>",
+  "ans": "<span class=\"mx\">49</span>",
+  "why": "<span class=\"mx\"><i>f</i>(1)<span class=\"o\">=</span>1</span>, <span class=\"mx\"><i>f</i>(2)<span class=\"o\">=</span>4</span>, <span class=\"mx\"><i>f</i>(3)<span class=\"o\">=</span>9</span>, <span class=\"mx\"><i>f</i>(4)<span class=\"o\">=</span>16</span>만 보고 <span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span><i>x</i><sup>2</sup></span>이라고 생각했다. <span class=\"mx\"><i>f</i>(<i>x</i>)</span>는 사차함수이다.",
+  "sol": "<span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">−</span><i>x</i><sup>2</sup></span>은 최고차항의 계수가 1인 사차식이고 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>1, 2, 3, 4</span>에서 0이다. 그래서 <span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span>(<i>x</i><span class=\"o\">−</span>1)(<i>x</i><span class=\"o\">−</span>2)(<i>x</i><span class=\"o\">−</span>3)(<i>x</i><span class=\"o\">−</span>4)<span class=\"o\">+</span><i>x</i><sup>2</sup></span>이고, <span class=\"mx\"><i>f</i>(5)<span class=\"o\">=</span>4<span class=\"o\">×</span>3<span class=\"o\">×</span>2<span class=\"o\">×</span>1<span class=\"o\">+</span>25<span class=\"o\">=</span>49</span>이다."
+ },
+ {
+  "n": 2,
+  "subj": "대수",
+  "tag": "지수",
+  "q": "<p>두 실수 <span class=\"mx\"><i>a</i></span>, <span class=\"mx\"><i>b</i></span>에 대하여</p><p class=\"m\"><span class=\"mx\">2<sup><i>a</i></sup><span class=\"o\">=</span>100</span>, <span class=\"mx\">5<sup><i>b</i></sup><span class=\"o\">=</span>100</span></p><p class=\"m\"><span class=\"mx\"><span class=\"fr\"><span>1</span><span><i>a</i></span></span><span class=\"o\">+</span><span class=\"fr\"><span>1</span><span><i>b</i></span></span><span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">1</span>",
+  "ans": "<span class=\"mx\">0.5</span>",
+  "why": "익숙한 <span class=\"mx\">2<sup><i>a</i></sup><span class=\"o\">=</span>5<sup><i>b</i></sup><span class=\"o\">=</span>10</span>으로 착각했다. 그때의 값이 1이다.",
+  "sol": "<span class=\"mx\"><i>a</i><span class=\"o\">=</span><span>log</span><sub>2</sub>100</span>이므로 <span class=\"mx\"><span class=\"fr\"><span>1</span><span><i>a</i></span></span><span class=\"o\">=</span><span>log</span><sub>100</sub>2</span>이고, 같은 방법으로 <span class=\"mx\"><span class=\"fr\"><span>1</span><span><i>b</i></span></span><span class=\"o\">=</span><span>log</span><sub>100</sub>5</span>이다. 더하면 <span class=\"mx\"><span>log</span><sub>100</sub>10<span class=\"o\">=</span><span class=\"fr\"><span>1</span><span>2</span></span></span>이다."
+ },
+ {
+  "n": 3,
+  "subj": "대수",
+  "tag": "수열",
+  "q": "<p>수열 <span class=\"mx\">{<i>a</i><sub><i>n</i></sub>}</span>의 첫 <span class=\"mx\"><i>n</i></span>개 항의 합 <span class=\"mx\"><i>S</i><sub><i>n</i></sub></span></p><p class=\"m\"><span class=\"mx\"><i>S</i><sub><i>n</i></sub><span class=\"o\">=</span>2<sup><i>n</i></sup><span class=\"o\">+</span>1</span></p><p class=\"m\"><span class=\"mx\"><i>a</i><sub>1</sub><span class=\"o\">+</span><i>a</i><sub>5</sub><span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">17</span>",
+  "ans": "<span class=\"mx\">19</span>",
+  "why": "<span class=\"mx\"><i>a</i><sub><i>n</i></sub><span class=\"o\">=</span><i>S</i><sub><i>n</i></sub><span class=\"o\">−</span><i>S</i><sub><i>n</i><span class=\"o\">−</span>1</sub><span class=\"o\">=</span>2<sup><i>n</i><span class=\"o\">−</span>1</sup></span>에 <span class=\"mx\"><i>n</i><span class=\"o\">=</span>1</span>을 넣어 <span class=\"mx\"><i>a</i><sub>1</sub><span class=\"o\">=</span>1</span>로 계산했다. 이 식은 <span class=\"mx\"><i>n</i><span class=\"o\">≥</span>2</span>일 때만 쓸 수 있다.",
+  "sol": "<span class=\"mx\"><i>a</i><sub>1</sub><span class=\"o\">=</span><i>S</i><sub>1</sub><span class=\"o\">=</span>3</span>이고 <span class=\"mx\"><i>a</i><sub>5</sub><span class=\"o\">=</span><i>S</i><sub>5</sub><span class=\"o\">−</span><i>S</i><sub>4</sub><span class=\"o\">=</span>33<span class=\"o\">−</span>17<span class=\"o\">=</span>16</span>이다. 따라서 <span class=\"mx\">3<span class=\"o\">+</span>16<span class=\"o\">=</span>19</span>이다."
+ },
+ {
+  "n": 4,
+  "subj": "대수",
+  "tag": "삼각함수",
+  "q": "<p><span class=\"mx\">0<span class=\"o\">≤</span><i>x</i><span class=\"o\">&lt;</span>2<i>π</i></span>에서 다음 방정식의</p><p class=\"m\">sin <span class=\"mx\"><i>x</i></span> tan <span class=\"mx\"><i>x</i></span> = sin <span class=\"mx\"><i>x</i></span></p><p class=\"m\">해의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">2</span>",
+  "ans": "<span class=\"mx\">4</span>",
+  "why": "양변을 sin <span class=\"mx\"><i>x</i></span>로 나눠서 sin <span class=\"mx\"><i>x</i><span class=\"o\">=</span>0</span>인 해를 잃어버렸다.",
+  "sol": "옮겨서 묶으면 sin <span class=\"mx\"><i>x</i></span>(tan <span class=\"mx\"><i>x</i><span class=\"o\">−</span>1</span>) <span class=\"mx\"><span class=\"o\">=</span>0</span>이다. sin <span class=\"mx\"><i>x</i><span class=\"o\">=</span>0</span>에서 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>0</span>, <span class=\"mx\"><i>π</i></span>이고, tan <span class=\"mx\"><i>x</i><span class=\"o\">=</span>1</span>에서 <span class=\"mx\"><i>x</i><span class=\"o\">=</span><span class=\"fr\"><span><i>π</i></span><span>4</span></span></span>, <span class=\"mx\"><span class=\"fr\"><span>5<i>π</i></span><span>4</span></span></span>이다. 네 값에서 모두 tan <span class=\"mx\"><i>x</i></span>가 정의되므로 해는 4개이다."
+ },
+ {
+  "n": 5,
+  "subj": "미적분",
+  "tag": "미분",
+  "q": "<p>다음 함수의 미분계수는?</p><p class=\"m\"><span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span>(<i>x</i><span class=\"o\">−</span>1)(<i>x</i><span class=\"o\">−</span>2)</span><br><span class=\"mx\"><span class=\"o\">×</span>(<i>x</i><span class=\"o\">−</span>3)<span class=\"o\">×</span>…<span class=\"o\">×</span>(<i>x</i><span class=\"o\">−</span>7)</span></p><p class=\"m\"><span class=\"mx\"><i>f</i>&#x27;(4)<span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">36</span>",
+  "ans": "<span class=\"mx\">−&#8288;36</span>",
+  "why": "음수인 인수가 몇 개인지 놓쳤다. 3개이므로 곱은 음수이다.",
+  "sol": "곱을 미분한 뒤 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>4</span>를 넣으면 <span class=\"mx\"><i>x</i><span class=\"o\">−</span>4</span>를 미분한 항만 남는다. <span class=\"mx\"><i>f</i>&#x27;(4)<span class=\"o\">=</span>3<span class=\"o\">×</span>2<span class=\"o\">×</span>1<span class=\"o\">×</span>(−&#8288;1)<span class=\"o\">×</span>(−&#8288;2)<span class=\"o\">×</span>(−&#8288;3)<span class=\"o\">=</span>−&#8288;36</span>이다."
+ },
+ {
+  "n": 6,
+  "subj": "미적분",
+  "tag": "정적분",
+  "q": "<p>다음 정적분의 값은?</p><p class=\"m\"><span class=mx style=\"font-size:1.35em;line-height:1;vertical-align:-.1em\">∫</span><span class=mx style=\"display:inline-flex;flex-direction:column;font-size:.55em;line-height:1.15;vertical-align:middle;margin-right:.2em\"><span>2</span><span>−2</span></span><span class=\"mx\">(<i>x</i><sup>7</sup><span class=\"o\">−</span>5<i>x</i><sup>3</sup></span><br><span class=\"mx\"><span class=\"o\">+</span>|<i>x</i>|<span class=\"o\">+</span>1)<i>d</i><i>x</i></span></p><p class=\"m\">값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">4</span>",
+  "ans": "<span class=\"mx\">8</span>",
+  "why": "<span class=\"mx\">|<i>x</i>|</span>까지 0이 되어 사라진다고 생각했다. <span class=\"mx\">|<i>x</i>|</span>의 그래프는 원점이 아니라 <span class=\"mx\"><i>y</i></span>축에 대하여 대칭이다.",
+  "sol": "<span class=\"mx\"><i>x</i><sup>7</sup></span>과 <span class=\"mx\">−&#8288;5<i>x</i><sup>3</sup></span>의 그래프는 원점에 대하여 대칭이므로 <span class=\"mx\">−&#8288;2</span>부터 2까지의 정적분이 0이다. 남은 <span class=\"mx\">|<i>x</i>|<span class=\"o\">+</span>1</span>은 <span class=\"mx\"><i>y</i></span>축에 대하여 대칭이므로 <span class=\"mx\">2</span><span class=mx style=\"font-size:1.35em;line-height:1;vertical-align:-.1em\">∫</span><span class=mx style=\"display:inline-flex;flex-direction:column;font-size:.55em;line-height:1.15;vertical-align:middle;margin-right:.2em\"><span>2</span><span>0</span></span><span class=\"mx\">(<i>x</i><span class=\"o\">+</span>1)<i>d</i><i>x</i><span class=\"o\">=</span>2<span class=\"o\">×</span>(2<span class=\"o\">+</span>2)<span class=\"o\">=</span>8</span>이다."
+ },
+ {
+  "n": 7,
+  "subj": "확률과통계",
+  "tag": "경우의수",
+  "q": "<p>음이 아닌 정수 <span class=\"mx\"><i>a</i></span>, <span class=\"mx\"><i>b</i></span>, <span class=\"mx\"><i>c</i></span>에 대하여</p><p class=\"m\"><span class=\"mx\"><i>a</i><span class=\"o\">+</span><i>b</i><span class=\"o\">+</span><i>c</i><span class=\"o\">=</span>7</span><br><span class=\"mx\"><i>a</i><i>b</i><i>c</i><span class=\"o\">=</span>0</span></p><p class=\"m\">순서쌍의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">24</span>",
+  "ans": "<span class=\"mx\">21</span>",
+  "why": "0인 문자를 하나 고르고 나머지 둘의 합을 7로 맞추면 <span class=\"mx\">3<span class=\"o\">×</span>8<span class=\"o\">=</span>24</span>이다. 이때 0이 두 개인 순서쌍 3개를 두 번 세었다.",
+  "sol": "<span class=\"mx\"><i>a</i><span class=\"o\">+</span><i>b</i><span class=\"o\">+</span><i>c</i><span class=\"o\">=</span>7</span>인 순서쌍은 모두 36개이고, 셋 다 1 이상인 순서쌍은 15개이다. 적어도 하나가 0인 순서쌍은 <span class=\"mx\">36<span class=\"o\">−</span>15<span class=\"o\">=</span>21</span>개이다."
+ },
+ {
+  "n": 8,
+  "subj": "대수",
+  "tag": "지수함수",
+  "q": "<p>실수 <span class=\"mx\"><i>x</i></span>에 대하여</p><p class=\"m\"><span class=\"mx\">2<sup><i>x</i></sup><span class=\"o\">+</span>2<sup>−&#8288;<i>x</i></sup><span class=\"o\">=</span>3</span></p><p class=\"m\"><span class=\"mx\">8<sup><i>x</i></sup><span class=\"o\">+</span>8<sup>−&#8288;<i>x</i></sup><span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">27</span>",
+  "ans": "<span class=\"mx\">18</span>",
+  "why": "3의 세제곱 27에서 멈췄다. 세제곱을 전개하면 가운데에 항이 더 있다.",
+  "sol": "두 수 <span class=\"mx\">2<sup><i>x</i></sup></span>, <span class=\"mx\">2<sup>−&#8288;<i>x</i></sup></span>의 곱은 1이고 합은 3이다. 합을 세제곱하면 <span class=\"mx\">27<span class=\"o\">=</span>8<sup><i>x</i></sup><span class=\"o\">+</span>8<sup>−&#8288;<i>x</i></sup><span class=\"o\">+</span>3<span class=\"o\">×</span>1<span class=\"o\">×</span>3</span>이므로 <span class=\"mx\">8<sup><i>x</i></sup><span class=\"o\">+</span>8<sup>−&#8288;<i>x</i></sup><span class=\"o\">=</span>18</span>이다."
+ },
+ {
+  "n": 9,
+  "subj": "대수",
+  "tag": "로그",
+  "q": "<p>다음 방정식의 모든 해의 곱은?</p><p class=\"m\"><span class=\"mx\"><span>log</span><sub>2</sub><i>x</i><sup>2</sup><span class=\"o\">=</span>4</span></p><p class=\"m\">해의 곱은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">4</span>",
+  "ans": "<span class=\"mx\">−&#8288;16</span>",
+  "why": "<span class=\"mx\"><span>log</span><sub>2</sub><i>x</i><sup>2</sup></span>을 <span class=\"mx\">2<span>log</span><sub>2</sub><i>x</i></span>로 바꿔서 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>4</span>만 구했다. 이렇게 바꾸는 것은 <span class=\"mx\"><i>x</i><span class=\"o\">&gt;</span>0</span>일 때만 된다.",
+  "sol": "<span class=\"mx\"><i>x</i><sup>2</sup><span class=\"o\">=</span>2<sup>4</sup><span class=\"o\">=</span>16</span>이므로 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>4</span> 또는 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>−&#8288;4</span>이다. 두 값 모두 진수 <span class=\"mx\"><i>x</i><sup>2</sup></span>을 양수로 만든다. 곱은 <span class=\"mx\">−&#8288;16</span>이다."
+ },
+ {
+  "n": 10,
+  "subj": "대수",
+  "tag": "로그부등식",
+  "q": "<p>다음 부등식을 만족시키는</p><p class=\"m\"><span class=\"mx\"><span>log</span><sub>2</sub>(<i>x</i><span class=\"o\">−</span>1)<span class=\"o\">≤</span>3</span></p><p class=\"m\">정수 <span class=\"mx\"><i>x</i></span>의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">9</span>",
+  "ans": "<span class=\"mx\">8</span>",
+  "why": "진수 조건을 쓰지 않고 9 이하의 자연수를 세었다. <span class=\"mx\"><i>x</i><span class=\"o\">=</span>1</span>이면 진수가 0이다.",
+  "sol": "진수 조건에서 <span class=\"mx\"><i>x</i><span class=\"o\">&gt;</span>1</span>이다. 밑 2가 1보다 크므로 <span class=\"mx\"><i>x</i><span class=\"o\">−</span>1<span class=\"o\">≤</span>8</span>에서 <span class=\"mx\"><i>x</i><span class=\"o\">≤</span>9</span>이다. <span class=\"mx\">1<span class=\"o\">&lt;</span><i>x</i><span class=\"o\">≤</span>9</span>인 정수는 8개이다."
+ },
+ {
+  "n": 11,
+  "subj": "대수",
+  "tag": "귀납적정의",
+  "q": "<p>수열 <span class=\"mx\">{<i>a</i><sub><i>n</i></sub>}</span>이 모든 자연수 <span class=\"mx\"><i>n</i></span>에 대하여</p><p class=\"m\"><span class=\"mx\"><i>a</i><sub>1</sub><span class=\"o\">=</span>1</span><br><span class=\"mx\"><i>a</i><sub><i>n</i><span class=\"o\">+</span>1</sub><span class=\"o\">=</span><i>a</i><sub><i>n</i></sub><span class=\"o\">+</span>2<i>n</i></span></p><p class=\"m\"><span class=\"mx\"><i>a</i><sub>10</sub><span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">111</span>",
+  "ans": "<span class=\"mx\">91</span>",
+  "why": "2, 4, 6, …을 10번 더했다. <span class=\"mx\"><i>a</i><sub>1</sub></span>에서 <span class=\"mx\"><i>a</i><sub>10</sub></span>까지는 9번만 더한다.",
+  "sol": "<span class=\"mx\"><i>a</i><sub>10</sub><span class=\"o\">=</span><i>a</i><sub>1</sub><span class=\"o\">+</span>2(1<span class=\"o\">+</span>2<span class=\"o\">+</span>…<span class=\"o\">+</span>9)<span class=\"o\">=</span>1<span class=\"o\">+</span>2<span class=\"o\">×</span>45<span class=\"o\">=</span>91</span>이다."
+ },
+ {
+  "n": 12,
+  "subj": "대수",
+  "tag": "등비수열",
+  "q": "<p>모든 항이 실수인 등비수열 <span class=\"mx\">{<i>a</i><sub><i>n</i></sub>}</span>에서</p><p class=\"m\"><span class=\"mx\"><i>a</i><sub>3</sub><span class=\"o\">=</span>2</span>, <span class=\"mx\"><i>a</i><sub>7</sub><span class=\"o\">=</span>8</span></p><p class=\"m\"><span class=\"mx\"><i>a</i><sub>5</sub><span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">±&#8288;4</span>",
+  "ans": "<span class=\"mx\">4</span>",
+  "why": "<span class=\"mx\"><i>a</i><sub>5</sub></span>를 제곱하면 16이라는 것만 보고 ±를 붙였다. <span class=\"mx\"><i>a</i><sub>3</sub></span>과 <span class=\"mx\"><i>a</i><sub>5</sub></span>는 부호가 같다.",
+  "sol": "공비를 <span class=\"mx\"><i>r</i></span>라 하면 <span class=\"mx\"><i>a</i><sub>7</sub><span class=\"o\">÷</span><i>a</i><sub>3</sub></span>은 공비의 네제곱이고 그 값은 4이다. 공비가 실수이므로 공비의 제곱은 2이다. 따라서 <span class=\"mx\"><i>a</i><sub>5</sub><span class=\"o\">=</span>2<span class=\"o\">×</span>2<span class=\"o\">=</span>4</span>이다."
+ },
+ {
+  "n": 13,
+  "subj": "대수",
+  "tag": "삼각함수",
+  "q": "<p>실수 <span class=\"mx\"><i>x</i></span>에 대하여 다음 함수의 최댓값은?</p><p class=\"m\"><span class=\"mx\"><i>y</i><span class=\"o\">=</span></span> cos<sup>2</sup> <span class=\"mx\"><i>x</i></span> + 4 sin <span class=\"mx\"><i>x</i></span></p><p class=\"m\">최댓값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">5</span>",
+  "ans": "<span class=\"mx\">4</span>",
+  "why": "꼭짓점에서의 값 5를 답했다. 꼭짓점은 sin <span class=\"mx\"><i>x</i><span class=\"o\">=</span>2</span>일 때인데, sin <span class=\"mx\"><i>x</i></span>는 2가 될 수 없다.",
+  "sol": "sin <span class=\"mx\"><i>x</i><span class=\"o\">=</span><i>t</i></span>라 하면 <span class=\"mx\">−&#8288;1<span class=\"o\">≤</span><i>t</i><span class=\"o\">≤</span>1</span>이고 <span class=\"mx\"><i>y</i><span class=\"o\">=</span>1<span class=\"o\">−</span><i>t</i><sup>2</sup><span class=\"o\">+</span>4<i>t</i><span class=\"o\">=</span>−&#8288;(<i>t</i><span class=\"o\">−</span>2)<sup>2</sup><span class=\"o\">+</span>5</span>이다. 이 범위에서는 <span class=\"mx\"><i>t</i></span>가 커질수록 <span class=\"mx\"><i>y</i></span>도 커지므로 <span class=\"mx\"><i>t</i><span class=\"o\">=</span>1</span>일 때 최댓값 4이다."
+ },
+ {
+  "n": 14,
+  "subj": "대수",
+  "tag": "주기",
+  "q": "<p>다음 함수의 주기는?</p><p class=\"m\"><span class=\"mx\"><i>y</i><span class=\"o\">=</span></span> |sin 2<span class=\"mx\"><i>x</i></span>|</p><p class=\"m\">주기는 <b>?</b></p>",
+  "trap": "<span class=\"mx\"><i>π</i></span>",
+  "ans": "<span class=\"mx\"><i>π</i>/2</span>",
+  "why": "절댓값을 생각하지 않고 sin 2<span class=\"mx\"><i>x</i></span>의 주기를 답했다.",
+  "sol": "sin 2<span class=\"mx\"><i>x</i></span>의 주기는 <span class=\"mx\">2<i>π</i><span class=\"o\">÷</span>2<span class=\"o\">=</span><i>π</i></span>이다. 절댓값을 씌우면 음수인 부분이 위로 접혀서, 같은 모양이 그 절반인 <span class=\"mx\"><span class=\"fr\"><span><i>π</i></span><span>2</span></span></span>마다 반복된다."
+ },
+ {
+  "n": 15,
+  "subj": "미적분",
+  "tag": "극한",
+  "q": "<p><span class=\"mx\"><i>x</i>→<span class=\"o\">−</span>∞</span>일 때, 다음 식의 극한값은?</p><p class=\"m\"><span class=\"mx\"><span class=\"rt\" role=\"img\" aria-label=\"루트 x^2+4x\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>x</i><sup>2</sup><span class=\"o\">+</span>4<i>x</i></span></span><span class=\"o\">+</span><i>x</i></span></p><p class=\"m\">극한값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">2</span>",
+  "ans": "<span class=\"mx\">−&#8288;2</span>",
+  "why": "<span class=\"mx\"><i>x</i>→∞</span>일 때처럼 계산해서 부호를 놓쳤다.",
+  "sol": "<span class=\"mx\"><i>x</i><span class=\"o\">=</span>−&#8288;<i>t</i></span>라 하면 <span class=\"mx\"><i>t</i>→∞</span>이고 식은 <span class=\"mx\"><span class=\"rt\" role=\"img\" aria-label=\"루트 t^2−4t\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>t</i><sup>2</sup><span class=\"o\">−</span>4<i>t</i></span></span><span class=\"o\">−</span><i>t</i><span class=\"o\">=</span><span class=\"fr\"><span>−&#8288;4<i>t</i></span><span><span class=\"rt\" role=\"img\" aria-label=\"루트 t^2−4t\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>t</i><sup>2</sup><span class=\"o\">−</span>4<i>t</i></span></span><span class=\"o\">+</span><i>t</i></span></span></span>이다. 분자와 분모를 <span class=\"mx\"><i>t</i></span>로 나누면 분자는 <span class=\"mx\">−&#8288;4</span>, 분모는 2에 가까워지므로 극한값은 <span class=\"mx\">−&#8288;2</span>이다."
+ },
+ {
+  "n": 16,
+  "subj": "미적분",
+  "tag": "방정식",
+  "q": "<p>서로 다른 세 실근을 갖도록 하는</p><p class=\"m\"><span class=\"mx\"><i>x</i><sup>3</sup><span class=\"o\">−</span>3<i>x</i><span class=\"o\">+</span><i>k</i><span class=\"o\">=</span>0</span></p><p class=\"m\">정수 <span class=\"mx\"><i>k</i></span>의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">5</span>",
+  "ans": "<span class=\"mx\">3</span>",
+  "why": "끝값 <span class=\"mx\"><i>k</i><span class=\"o\">=</span>−&#8288;2</span>, <span class=\"mx\"><i>k</i><span class=\"o\">=</span>2</span>까지 세었다. 그때는 서로 다른 실근이 2개뿐이다.",
+  "sol": "<span class=\"mx\"><i>y</i><span class=\"o\">=</span><i>x</i><sup>3</sup><span class=\"o\">−</span>3<i>x</i></span>는 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>−&#8288;1</span>에서 극댓값 2, <span class=\"mx\"><i>x</i><span class=\"o\">=</span>1</span>에서 극솟값 <span class=\"mx\">−&#8288;2</span>를 갖는다. 직선 <span class=\"mx\"><i>y</i><span class=\"o\">=</span>−&#8288;<i>k</i></span>와 세 점에서 만나려면 <span class=\"mx\">−&#8288;2<span class=\"o\">&lt;</span><i>k</i><span class=\"o\">&lt;</span>2</span>이므로 <span class=\"mx\"><i>k</i><span class=\"o\">=</span>−&#8288;1, 0, 1</span>로 3개이다."
+ },
+ {
+  "n": 17,
+  "subj": "미적분",
+  "tag": "극값",
+  "q": "<p>다음 함수가 갖는 극값의 개수는?</p><p class=\"m\"><span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span><i>x</i><sup>4</sup><span class=\"o\">−</span>4<i>x</i><sup>3</sup></span></p><p class=\"m\">극값의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">2</span>",
+  "ans": "<span class=\"mx\">1</span>",
+  "why": "<span class=\"mx\"><i>f</i>&#x27;(0)<span class=\"o\">=</span>0</span>이므로 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>0</span>에서도 극값을 갖는다고 생각했다.",
+  "sol": "<span class=\"mx\"><i>f</i>&#x27;(<i>x</i>)<span class=\"o\">=</span>4<i>x</i><sup>3</sup><span class=\"o\">−</span>12<i>x</i><sup>2</sup><span class=\"o\">=</span>4<i>x</i><sup>2</sup>(<i>x</i><span class=\"o\">−</span>3)</span>이다. <span class=\"mx\"><i>x</i><span class=\"o\">=</span>0</span>의 앞뒤에서는 <span class=\"mx\"><i>f</i>&#x27;(<i>x</i>)</span>가 계속 음수라서 극값이 아니다. 부호가 바뀌는 곳은 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>3</span>뿐이므로 1개이다."
+ },
+ {
+  "n": 18,
+  "subj": "미적분",
+  "tag": "증가함수",
+  "q": "<p>실수 전체에서 증가하도록 하는</p><p class=\"m\"><span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span><i>x</i><sup>3</sup><span class=\"o\">+</span><i>a</i><i>x</i><sup>2</sup><span class=\"o\">+</span>3<i>x</i></span></p><p class=\"m\">정수 <span class=\"mx\"><i>a</i></span>의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">5</span>",
+  "ans": "<span class=\"mx\">7</span>",
+  "why": "<span class=\"mx\"><i>a</i><sup>2</sup><span class=\"o\">−</span>9<span class=\"o\">&lt;</span>0</span>으로 풀어서 끝값을 뺐다. 한 점에서만 <span class=\"mx\"><i>f</i>&#x27;(<i>x</i>)<span class=\"o\">=</span>0</span>이면 여전히 증가하는 함수이다.",
+  "sol": "<span class=\"mx\"><i>f</i>&#x27;(<i>x</i>)<span class=\"o\">=</span>3<i>x</i><sup>2</sup><span class=\"o\">+</span>2<i>a</i><i>x</i><span class=\"o\">+</span>3<span class=\"o\">≥</span>0</span>이 모든 실수에서 성립하려면 <span class=\"mx\"><i>a</i><sup>2</sup><span class=\"o\">−</span>9<span class=\"o\">≤</span>0</span>이어야 한다. <span class=\"mx\">−&#8288;3<span class=\"o\">≤</span><i>a</i><span class=\"o\">≤</span>3</span>인 정수는 7개이다."
+ },
+ {
+  "n": 19,
+  "subj": "미적분",
+  "tag": "넓이",
+  "q": "<p>다음 정적분의 값은?</p><p class=\"m\"><span class=mx style=\"font-size:1.35em;line-height:1;vertical-align:-.1em\">∫</span><span class=mx style=\"display:inline-flex;flex-direction:column;font-size:.55em;line-height:1.15;vertical-align:middle;margin-right:.2em\"><span>3</span><span>0</span></span><span class=\"mx\">|<i>x</i><sup>2</sup><span class=\"o\">−</span>2<i>x</i>|<i>d</i><i>x</i></span></p><p class=\"m\">값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">0</span>",
+  "ans": "<span class=\"mx\">8/3</span>",
+  "why": "절댓값 없이 적분했다. 그러면 음수인 부분과 양수인 부분이 서로 지워진다.",
+  "sol": "<span class=\"mx\">0<span class=\"o\">≤</span><i>x</i><span class=\"o\">≤</span>2</span>에서는 <span class=\"mx\">|<i>x</i><sup>2</sup><span class=\"o\">−</span>2<i>x</i>|<span class=\"o\">=</span>2<i>x</i><span class=\"o\">−</span><i>x</i><sup>2</sup></span>이고 정적분은 <span class=\"mx\"><span class=\"fr\"><span>4</span><span>3</span></span></span>이다. <span class=\"mx\">2<span class=\"o\">≤</span><i>x</i><span class=\"o\">≤</span>3</span>에서는 <span class=\"mx\"><i>x</i><sup>2</sup><span class=\"o\">−</span>2<i>x</i></span>이고 정적분은 <span class=\"mx\"><span class=\"fr\"><span>4</span><span>3</span></span></span>이다. 더하면 <span class=\"mx\"><span class=\"fr\"><span>8</span><span>3</span></span></span>이다."
+ },
+ {
+  "n": 20,
+  "subj": "미적분",
+  "tag": "정적분으로정의된함수",
+  "q": "<p>다음을 만족시키는 함수 <span class=\"mx\"><i>f</i>(<i>x</i>)</span>에 대하여</p><p class=\"m\"><span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span>2<i>x</i><span class=\"o\">+</span></span><span class=mx style=\"font-size:1.35em;line-height:1;vertical-align:-.1em\">∫</span><span class=mx style=\"display:inline-flex;flex-direction:column;font-size:.55em;line-height:1.15;vertical-align:middle;margin-right:.2em\"><span>2</span><span>0</span></span><span class=\"mx\"><i>f</i>(<i>t</i>)<i>d</i><i>t</i></span></p><p class=\"m\"><span class=\"mx\"><i>f</i>(0)<span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">4</span>",
+  "ans": "<span class=\"mx\">−&#8288;4</span>",
+  "why": "<span class=\"mx\">2<i>x</i></span>만 적분해서 4라고 답했다. <span class=\"mx\"><i>f</i>(<i>x</i>)</span> 안에 있는 상수도 함께 적분해야 한다.",
+  "sol": "정적분의 값을 <span class=\"mx\"><i>c</i></span>라 하면 <span class=\"mx\"><i>f</i>(<i>x</i>)<span class=\"o\">=</span>2<i>x</i><span class=\"o\">+</span><i>c</i></span>이다. 이것을 0부터 2까지 적분하면 <span class=\"mx\">4<span class=\"o\">+</span>2<i>c</i></span>이므로 <span class=\"mx\"><i>c</i><span class=\"o\">=</span>4<span class=\"o\">+</span>2<i>c</i></span>, <span class=\"mx\"><i>c</i><span class=\"o\">=</span>−&#8288;4</span>이다. <span class=\"mx\"><i>f</i>(0)<span class=\"o\">=</span><i>c</i><span class=\"o\">=</span>−&#8288;4</span>이다."
+ },
+ {
+  "n": 21,
+  "subj": "확률과통계",
+  "tag": "확률",
+  "q": "<p>주사위 3개를 동시에 던질 때</p><p class=\"m\">나온 눈의 최댓값이 5</p><p class=\"m\">확률은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">125/216</span>",
+  "ans": "<span class=\"mx\">61/216</span>",
+  "why": "5 이하만 나오는 경우를 모두 세었다. 여기에는 5가 한 번도 안 나온 경우도 들어 있다.",
+  "sol": "셋 다 5 이하인 경우는 <span class=\"mx\">5<sup>3</sup><span class=\"o\">=</span>125</span>가지, 셋 다 4 이하인 경우는 <span class=\"mx\">4<sup>3</sup><span class=\"o\">=</span>64</span>가지이다. 최댓값이 5인 경우는 <span class=\"mx\">125<span class=\"o\">−</span>64<span class=\"o\">=</span>61</span>가지이므로 확률은 <span class=\"mx\"><span class=\"fr\"><span>61</span><span>216</span></span></span>이다."
+ },
+ {
+  "n": 22,
+  "subj": "확률과통계",
+  "tag": "순열",
+  "q": "<p><span class=\"mx\"><i>a</i></span>, <span class=\"mx\"><i>a</i></span>, <span class=\"mx\"><i>b</i></span>, <span class=\"mx\"><i>b</i></span>, <span class=\"mx\"><i>c</i></span>를 일렬로 나열할 때</p><p class=\"m\"><span class=\"mx\"><i>a</i></span>끼리 이웃하지 않게</p><p class=\"m\">경우의 수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">12</span>",
+  "ans": "<span class=\"mx\">18</span>",
+  "why": "<span class=\"mx\"><i>a</i></span>끼리 이웃하는 경우의 수를 답했다. 문제는 이웃하지 않는 경우를 물었다.",
+  "sol": "전체는 <span class=\"mx\">5!<span class=\"o\">÷</span>(2!<span class=\"o\">×</span>2!)<span class=\"o\">=</span>30</span>가지이다. <span class=\"mx\"><i>a</i></span> 두 개를 한 묶음으로 보면 이웃하는 경우는 <span class=\"mx\">4!<span class=\"o\">÷</span>2!<span class=\"o\">=</span>12</span>가지이다. 따라서 <span class=\"mx\">30<span class=\"o\">−</span>12<span class=\"o\">=</span>18</span>가지이다."
+ },
+ {
+  "n": 23,
+  "subj": "확률과통계",
+  "tag": "독립사건",
+  "q": "<p>두 사건 <span class=\"mx\"><i>A</i></span>, <span class=\"mx\"><i>B</i></span>가 서로 독립이고</p><p class=\"m\"><span class=\"mx\"><i>P</i>(<i>A</i>)<span class=\"o\">=</span>1/2</span><br><span class=\"mx\"><i>P</i>(<i>B</i>)<span class=\"o\">=</span>1/3</span></p><p class=\"m\"><span class=\"mx\"><i>P</i>(<i>A</i>∪<i>B</i>)<span class=\"o\">=</span></span> <b>?</b></p>",
+  "trap": "<span class=\"mx\">5/6</span>",
+  "ans": "<span class=\"mx\">2/3</span>",
+  "why": "두 확률을 그냥 더했다. 그것은 두 사건이 동시에 일어날 수 없을 때(배반)만 맞다.",
+  "sol": "독립이므로 <span class=\"mx\"><i>P</i>(<i>A</i>∩<i>B</i>)<span class=\"o\">=</span><span class=\"fr\"><span>1</span><span>2</span></span><span class=\"o\">×</span><span class=\"fr\"><span>1</span><span>3</span></span><span class=\"o\">=</span><span class=\"fr\"><span>1</span><span>6</span></span></span>이다. <span class=\"mx\"><i>P</i>(<i>A</i>∪<i>B</i>)<span class=\"o\">=</span><span class=\"fr\"><span>1</span><span>2</span></span><span class=\"o\">+</span><span class=\"fr\"><span>1</span><span>3</span></span><span class=\"o\">−</span><span class=\"fr\"><span>1</span><span>6</span></span><span class=\"o\">=</span><span class=\"fr\"><span>2</span><span>3</span></span></span>이다."
+ },
+ {
+  "n": 24,
+  "subj": "확률과통계",
+  "tag": "이항정리",
+  "q": "<p>다음 식을 전개했을 때</p><p class=\"m\"><span class=\"mx\">(2<i>x</i><span class=\"o\">−</span>1)<sup>6</sup></span></p><p class=\"m\">모든 계수의 합 <b>?</b></p>",
+  "trap": "<span class=\"mx\">64</span>",
+  "ans": "<span class=\"mx\">1</span>",
+  "why": "이항계수의 합 <span class=\"mx\">2<sup>6</sup><span class=\"o\">=</span>64</span>를 답했다. 여기서는 2와 <span class=\"mx\">−&#8288;1</span>도 계수에 곱해진다.",
+  "sol": "<span class=\"mx\"><i>x</i><span class=\"o\">=</span>1</span>을 넣으면 모든 계수의 합이 된다. <span class=\"mx\">(2<span class=\"o\">×</span>1<span class=\"o\">−</span>1)<sup>6</sup><span class=\"o\">=</span>1</span>이다."
+ },
+ {
+  "n": 25,
+  "subj": "공통수학1",
+  "tag": "허근",
+  "q": "<p><span class=\"mx\"><i>x</i><sup>2</sup><span class=\"o\">+</span><i>x</i><span class=\"o\">+</span>1<span class=\"o\">=</span>0</span>의 한 허근 <span class=\"mx\">ω</span>에 대하여</p><p class=\"m\"><span class=\"mx\">ω<sup>100</sup><span class=\"o\">+</span>ω<sup>50</sup></span></p><p class=\"m\">값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">2</span>",
+  "ans": "<span class=\"mx\">−&#8288;1</span>",
+  "why": "<span class=\"mx\">ω<sup>3</sup><span class=\"o\">=</span>1</span>만 떠올리고 <span class=\"mx\">ω<sup>100</sup></span>과 <span class=\"mx\">ω<sup>50</sup></span>을 모두 1로 보았다.",
+  "sol": "<span class=\"mx\"><i>x</i><sup>3</sup><span class=\"o\">−</span>1<span class=\"o\">=</span>(<i>x</i><span class=\"o\">−</span>1)(<i>x</i><sup>2</sup><span class=\"o\">+</span><i>x</i><span class=\"o\">+</span>1)</span>이므로 <span class=\"mx\">ω<sup>3</sup><span class=\"o\">=</span>1</span>이다. <span class=\"mx\">100<span class=\"o\">=</span>3<span class=\"o\">×</span>33<span class=\"o\">+</span>1</span>, <span class=\"mx\">50<span class=\"o\">=</span>3<span class=\"o\">×</span>16<span class=\"o\">+</span>2</span>이므로 <span class=\"mx\">ω<sup>100</sup><span class=\"o\">=</span>ω</span>, <span class=\"mx\">ω<sup>50</sup><span class=\"o\">=</span>ω<sup>2</sup></span>이다. <span class=\"mx\">ω<sup>2</sup><span class=\"o\">+</span>ω<span class=\"o\">+</span>1<span class=\"o\">=</span>0</span>에서 합은 <span class=\"mx\">−&#8288;1</span>이다."
+ },
+ {
+  "n": 26,
+  "subj": "공통수학1",
+  "tag": "절댓값",
+  "q": "<p>다음 방정식을 만족시키는</p><p class=\"m\"><span class=\"mx\">|<i>x</i><span class=\"o\">−</span>1|<span class=\"o\">+</span>|<i>x</i><span class=\"o\">−</span>4|<span class=\"o\">=</span>3</span></p><p class=\"m\">정수 <span class=\"mx\"><i>x</i></span>의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">2</span>",
+  "ans": "<span class=\"mx\">4</span>",
+  "why": "양 끝 <span class=\"mx\"><i>x</i><span class=\"o\">=</span>1</span>, <span class=\"mx\"><i>x</i><span class=\"o\">=</span>4</span>만 찾았다. 그 사이의 값도 모두 해이다.",
+  "sol": "왼쪽은 수직선에서 <span class=\"mx\"><i>x</i></span>와 1, <span class=\"mx\"><i>x</i></span>와 4 사이의 거리를 더한 값이다. <span class=\"mx\"><i>x</i></span>가 1과 4 사이에 있으면 합이 항상 3이고, 밖에 있으면 3보다 크다. 정수는 1, 2, 3, 4로 4개이다."
+ },
+ {
+  "n": 27,
+  "subj": "공통수학2",
+  "tag": "원의방정식",
+  "q": "<p>원 <span class=\"mx\"><i>x</i><sup>2</sup><span class=\"o\">+</span><i>y</i><sup>2</sup><span class=\"o\">=</span>25</span> 위의 점 <span class=\"mx\"><i>P</i></span>와 <span class=\"mx\"><i>A</i>(6, 8)</span></p><p class=\"m\"><span class=\"mx\"><i>P</i><i>A</i></span>의 길이가 정수</p><p class=\"m\">점 <span class=\"mx\"><i>P</i></span>의 개수 <b>?</b></p>",
+  "trap": "<span class=\"mx\">22</span>",
+  "ans": "<span class=\"mx\">20</span>",
+  "why": "길이 5부터 15까지 11개에 모두 점을 2개씩 세었다. 가장 짧을 때와 가장 길 때는 점이 하나뿐이다.",
+  "sol": "원의 중심에서 <span class=\"mx\"><i>A</i></span>까지의 거리는 10, 반지름은 5이므로 <span class=\"mx\">5<span class=\"o\">≤</span><i>P</i><i>A</i><span class=\"o\">≤</span>15</span>이다. 길이가 5, 15인 점은 1개씩, 6부터 14까지는 2개씩이므로 <span class=\"mx\">2<span class=\"o\">+</span>9<span class=\"o\">×</span>2<span class=\"o\">=</span>20</span>개이다."
+ },
+ {
+  "n": 28,
+  "subj": "대수",
+  "tag": "수열의합",
+  "q": "<p>다음을 계산하면?</p><p class=\"m\"><span class=mx style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:.15em\"><span style=\"font-size:.4em\">99</span><span style=\"font-size:1.15em\">∑</span><span style=\"font-size:.4em\"><span class=\"mx\"><i>k</i><span class=\"o\">=</span>1</span></span></span><span class=\"mx\"><span class=\"fr\"><span>1</span><span><span class=\"rt\" role=\"img\" aria-label=\"루트 k\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i></span></span><span class=\"o\">+</span><span class=\"rt\" role=\"img\" aria-label=\"루트 k+1\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i><span class=\"o\">+</span>1</span></span></span></span></span></p><p class=\"m\">값은 <b>?</b></p>",
+  "trap": "<span class=\"mx\">10</span>",
+  "ans": "<span class=\"mx\">9</span>",
+  "why": "마지막의 <span class=\"mx\"><span class=\"rt\" role=\"img\" aria-label=\"루트 100\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\">100</span></span><span class=\"o\">=</span>10</span>만 보고 맨 앞의 <span class=\"mx\"><span class=\"rt\" role=\"img\" aria-label=\"루트 1\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\">1</span></span></span>을 빼지 않았다.",
+  "sol": "<span class=\"mx\"><span class=\"fr\"><span>1</span><span><span class=\"rt\" role=\"img\" aria-label=\"루트 k\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i></span></span><span class=\"o\">+</span><span class=\"rt\" role=\"img\" aria-label=\"루트 k+1\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i><span class=\"o\">+</span>1</span></span></span></span><span class=\"o\">=</span><span class=\"rt\" role=\"img\" aria-label=\"루트 k+1\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i><span class=\"o\">+</span>1</span></span><span class=\"o\">−</span><span class=\"rt\" role=\"img\" aria-label=\"루트 k\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\"><i>k</i></span></span></span>이다. 차례로 더하면 가운데가 모두 지워지고 <span class=\"mx\"><span class=\"rt\" role=\"img\" aria-label=\"루트 100\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\">100</span></span><span class=\"o\">−</span><span class=\"rt\" role=\"img\" aria-label=\"루트 1\"><svg viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M.3 12.5 2.6 11 5.6 19.2 10 .7\"/></svg><span class=\"sr\">√</span><span class=\"rb\">1</span></span><span class=\"o\">=</span>9</span>가 남는다."
+ }
+]
